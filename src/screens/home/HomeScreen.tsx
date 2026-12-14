@@ -173,6 +173,21 @@ const formatDateWithTimezone = (
   }
 };
 
+// Start time of a class in the device's time zone, e.g. "02:30 PM".
+const formatLiveTime = (isoString: string, fallback?: string) => {
+  const date = new Date(isoString);
+  if (isNaN(date.getTime())) return fallback || 'N/A';
+  try {
+    return date.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+  } catch {
+    return fallback || 'N/A';
+  }
+};
+
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const insets = useSafeAreaInsets();
   const MAX_WATER = 2.5;
@@ -620,10 +635,17 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const DynamicSessionCard = ({ meeting }: any) => {
     const displayRegionInfo = getMeetingRegionInfo(meeting);
 
-    // Extract the pre-formatted localTime from the API response
-    const formattedTime = displayRegionInfo?.localTime || 'N/A';
-    const timezone = displayRegionInfo?.timezone || userRegion?.timezone;
     const mode = displayRegionInfo?.mode || 'live';
+    // Live classes: show the real start time in the member's own time zone
+    // (same as Schedule). The region's localTime string is the time the admin
+    // typed in their own zone (e.g. Dubai), which is wrong for other members.
+    const isLiveClass = mode === 'live' && !!meeting?.localTime;
+    const formattedTime = isLiveClass
+      ? formatLiveTime(meeting.localTime, displayRegionInfo?.localTime)
+      : displayRegionInfo?.localTime || 'N/A';
+    const timezone = isLiveClass
+      ? undefined
+      : displayRegionInfo?.timezone || userRegion?.timezone;
 
     // ✅ Use the formatDateWithTimezone function with recording logic
     const formattedDate = formatDateWithTimezone(
@@ -640,11 +662,11 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         activeOpacity={0.7}
       >
         <View style={styles.sessionContent}>
-        <Text style={styles.sessionTitle}>
+        <Text style={styles.sessionTitle} numberOfLines={2}>
           {capitalizeWords(meeting.title)}
         </Text>
 
-        <Text style={styles.sessionSubtitle}>
+        <Text style={styles.sessionSubtitle} numberOfLines={1}>
           {capitalizeWords(meeting.service?.title)}
         </Text>
         </View>
@@ -669,10 +691,17 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const DynamicClassCard = ({ meeting }: any) => {
     const displayRegionInfo = getMeetingRegionInfo(meeting);
 
-    // Extract the pre-formatted localTime from the API response
-    const formattedTime = displayRegionInfo?.localTime || 'N/A';
-    const timezone = displayRegionInfo?.timezone || userRegion?.timezone;
     const mode = displayRegionInfo?.mode || 'live';
+    // Live classes: show the real start time in the member's own time zone
+    // (same as Schedule). The region's localTime string is the time the admin
+    // typed in their own zone (e.g. Dubai), which is wrong for other members.
+    const isLiveClass = mode === 'live' && !!meeting?.localTime;
+    const formattedTime = isLiveClass
+      ? formatLiveTime(meeting.localTime, displayRegionInfo?.localTime)
+      : displayRegionInfo?.localTime || 'N/A';
+    const timezone = isLiveClass
+      ? undefined
+      : displayRegionInfo?.timezone || userRegion?.timezone;
 
     // ✅ Use the formatDateWithTimezone function with recording logic
     const formattedDate = formatDateWithTimezone(
@@ -695,10 +724,17 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         />
         <View style={styles.classOverlay}>
           <View style={styles.classContent}>
-            <Text style={styles.className}>{capitalizeWords(meeting.title)}</Text>
-            <Text style={styles?.classTime}>
-              {formattedDate} • {formattedTime} ({meeting.service?.title})
+            <Text style={styles.className} numberOfLines={2}>
+              {capitalizeWords(meeting.title)}
             </Text>
+            <Text style={styles.classTime} numberOfLines={1}>
+              {formattedDate} • {formattedTime}
+            </Text>
+            {meeting.service?.title ? (
+              <Text style={styles.classService} numberOfLines={1}>
+                {meeting.service.title}
+              </Text>
+            ) : null}
           </View>
           <TouchableOpacity
             style={styles.classPlayButton}
@@ -869,9 +905,9 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
               <Text style={styles.wellnessTitle}>Your Wellness Score</Text>
               <View style={styles.scoreRow}>
                 <View style={styles.scoreLeft}>
-                  {user?.totalClassCredits && (
+                  {Number(user?.totalClassCredits) > 0 && (
                     <Text style={styles.scoreText}>
-                      {user?.totalClassCredits - totalUsedCredits}/
+                      {Number(user?.totalClassCredits) - totalUsedCredits}/
                       {user?.totalClassCredits}
                     </Text>
                   )}
@@ -1010,7 +1046,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             <>
               <View style={styles.sectionHeader}>
                 <Text style={styles.sectionTitle}>
-                  Discover today's Top Sessions
+                  Today's Sessions
                 </Text>
                 {/* <TouchableOpacity
                   onPress={() => navigation.navigate('ViewAll')}
@@ -1019,7 +1055,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
                 </TouchableOpacity>{' '} */}
               </View>
               <View style={styles.emptyContainer}>
-                <Text style={styles.emptyMessage}>No today's session</Text>
+                <Text style={styles.emptyMessage}>No sessions today</Text>
               </View>
             </>
           )}
@@ -1183,17 +1219,20 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
   clearButton: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#B95E82',
     fontWeight: '600',
     paddingLeft: 8,
   },
   searchResultsTitle: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     fontWeight: '700',
     color: '#494949',
     marginBottom: 16,
@@ -1201,11 +1240,12 @@ const styles = StyleSheet.create({
   loadingContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 40,
+    paddingVertical: 30,
   },
   loadingText: {
     marginTop: 12,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
@@ -1220,6 +1260,7 @@ const styles = StyleSheet.create({
   errorText: {
     color: '#D32F2F',
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     marginBottom: 8,
   },
@@ -1233,6 +1274,7 @@ const styles = StyleSheet.create({
   retryButtonText: {
     color: '#FFFFFF',
     fontSize: 12,
+    lineHeight: 16,
     fontFamily: 'Satoshi-Bold',
   },
   avatar: {
@@ -1245,7 +1287,8 @@ const styles = StyleSheet.create({
   },
   avatarText: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
   },
   header: {
@@ -1259,6 +1302,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: 'Satoshi-Medium',
     fontSize: 15,
+    lineHeight: 20,
     color: '#494949',
   },
   arrowContainer: {
@@ -1271,13 +1315,17 @@ const styles = StyleSheet.create({
     display: 'flex',
   },
   emptyContainer: {
-    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 40,
+    paddingVertical: 16,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#ECECEC',
   },
   emptyMessage: {
-    fontSize: 16,
+    fontSize: 14,
+    lineHeight: 19,
     color: '#999',
     fontWeight: '500',
   },
@@ -1331,6 +1379,7 @@ const styles = StyleSheet.create({
   notificationBadgeText: {
     color: '#FFFFFF',
     fontSize: 10,
+    lineHeight: 13,
     fontFamily: 'Satoshi-Bold',
   },
   searchIcon: {
@@ -1353,22 +1402,25 @@ const styles = StyleSheet.create({
   },
   greetingText: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
   },
   subGreetingText: {
     marginTop: 4,
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
+    lineHeight: 19,
     color: '#050505',
   },
   wellnessCard: {
     width: '100%',
-    height: 250,
+    height: 190,
     backgroundColor: '#B95E82',
     borderRadius: 12,
+    overflow: 'hidden',
     paddingLeft: 22,
-    paddingTop: 30,
+    paddingTop: 22,
     paddingRight: 12,
     marginBottom: 24,
     alignSelf: 'center',
@@ -1377,7 +1429,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
     color: '#FFFFFF',
-    lineHeight: 14,
+    lineHeight: 19,
     marginBottom: 10,
   },
   scoreRow: {
@@ -1390,19 +1442,19 @@ const styles = StyleSheet.create({
   },
   scoreText: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 40,
-    lineHeight: 48,
+    fontSize: 32,
+    lineHeight: 42,
     color: '#FFFFFF',
     marginTop: 6,
   },
   getStartedImage: {
-    width: 215,
-    height: 329,
+    width: 124,
+    height: 190,
   },
   scoreSubText: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
-    lineHeight: 16,
+    lineHeight: 19,
     color: '#FFFFFF',
     width: 114,
     marginTop: 14,
@@ -1419,24 +1471,25 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 12,
-    lineHeight: 15,
+    lineHeight: 16,
     color: '#B95E82',
     textAlign: 'center',
   },
+  // Photo sits on the card's bottom edge and fills its full height.
   imageContainer: {
     width: '45%',
-    height: 180,
-    marginTop: -19,
+    height: 190,
+    marginTop: -22,
     marginRight: 17,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
   },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 40,
-    marginBottom: 25,
+    marginTop: 20,
+    marginBottom: 12,
   },
   inlineLoader: {
     justifyContent: 'center',
@@ -1445,15 +1498,15 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
-    maxWidth: 158,
+    flexShrink: 1,
   },
   viewAllText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 16,
-    lineHeight: 16,
+    lineHeight: 21,
     color: '#B95E82',
     textAlign: 'center',
   },
@@ -1483,15 +1536,17 @@ const styles = StyleSheet.create({
   },
   sessionContent: {
     paddingHorizontal: 15,
-    paddingTop: 26,
+    paddingTop: 20,
   },
   sessionTitle: {
-    fontSize: 20,
+    fontSize: 16,
+    lineHeight: 22,
     fontFamily: 'Satoshi-Bold',
     color: '#494949',
   },
   sessionSubtitle: {
-    fontSize: 14,
+    fontSize: 13,
+    lineHeight: 18,
     fontFamily: 'Satoshi-Regular',
     color: '#050505',
     marginTop: 3,
@@ -1510,11 +1565,13 @@ const styles = StyleSheet.create({
   },
   joinButtonText: {
     fontSize: 12,
+    lineHeight: 16,
     fontWeight: '700',
     color: '#FFFFFF',
   },
   arrow: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     marginBottom: 0,
     height: 12,
     width: 16,
@@ -1522,10 +1579,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   upcomingSection: {
-    marginTop: 40,
+    marginTop: 30,
   },
   homeProductsSection: {
-    marginTop: 34,
+    marginTop: 26,
   },
   homeProductsHeader: {
     flexDirection: 'row',
@@ -1535,12 +1592,14 @@ const styles = StyleSheet.create({
   },
   homeProductsTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
   },
   homeProductsSeeAll: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 15,
+    lineHeight: 20,
     color: '#B95E82',
   },
   homeProductsScroll: {
@@ -1578,6 +1637,7 @@ const styles = StyleSheet.create({
   homeProductCategoryText: {
     color: '#3F3F3F',
     fontSize: 11,
+    lineHeight: 15,
     fontFamily: 'Satoshi-Bold',
   },
   homeProductContentWrap: {
@@ -1594,7 +1654,7 @@ const styles = StyleSheet.create({
     color: '#2A2A2A',
     fontSize: 14,
     fontFamily: 'Satoshi-Bold',
-    lineHeight: 18,
+    lineHeight: 19,
   },
   homeProductBottomRow: {
     marginTop: 8,
@@ -1605,6 +1665,7 @@ const styles = StyleSheet.create({
   homeProductPrice: {
     color: '#B95E82',
     fontSize: 15,
+    lineHeight: 20,
     fontFamily: 'Satoshi-Bold',
   },
   homeProductCtaPill: {
@@ -1616,6 +1677,7 @@ const styles = StyleSheet.create({
   homeProductCtaText: {
     color: '#FFFFFF',
     fontSize: 11,
+    lineHeight: 15,
     fontFamily: 'Satoshi-Bold',
   },
   homeProductsEmptyCard: {
@@ -1630,17 +1692,19 @@ const styles = StyleSheet.create({
   homeProductsEmptyText: {
     color: '#8E8E8E',
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
   },
   upcomingTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     marginBottom: 16,
   },
   classCard: {
     width: '100%',
-    height: 335,
+    height: 240,
     borderRadius: 12,
     overflow: 'hidden',
     backgroundColor: '#FFFFFF',
@@ -1650,42 +1714,48 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
+  // White info box at the bottom of the image. Height grows with its text
+  // (no fixed height), so long titles no longer spill out of the box.
   classOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    position: 'absolute',
+    left: 12,
+    right: 12,
+    bottom: 12,
     backgroundColor: '#fff',
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-    paddingTop: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    bottom: 12,
-    width: '93%',
-    marginHorizontal: 12,
-    height: 82,
-    top: 'auto',
-    left: 0,
-    right: 0,
+    alignItems: 'center',
+    gap: 12,
     borderRadius: 12,
   },
   classContent: {
     flex: 1,
   },
   className: {
-    fontSize: 20,
+    fontSize: 16,
+    lineHeight: 22,
     fontFamily: 'Satoshi-Bold',
     color: '#494949',
   },
   classTime: {
-    fontSize: 14,
-    fontWeight: '400',
+    fontSize: 13,
+    lineHeight: 18,
     fontFamily: 'Satoshi-Regular',
     color: '#050505',
     marginTop: 4,
   },
+  classService: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontFamily: 'Satoshi-Regular',
+    color: 'rgba(73, 73, 73, 0.7)',
+    marginTop: 2,
+  },
   classPlayButton: {
-    width: 28,
-    height: 28,
+    width: 36,
+    height: 36,
     borderRadius: 22,
     backgroundColor: '#000000',
     justifyContent: 'center',
@@ -1693,11 +1763,12 @@ const styles = StyleSheet.create({
     display: 'flex',
   },
   weekActivitySection: {
-    marginBottom: 28,
-    marginTop: 47,
+    marginBottom: 21,
+    marginTop: 35,
   },
   weekActivityTitle: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     color: '#494949',
     marginBottom: 16,
@@ -1714,7 +1785,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   weekLabel: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '500',
     color: '#FFFFFF',
   },
@@ -1750,11 +1822,13 @@ const styles = StyleSheet.create({
   },
   dayButtonText: {
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '500',
     color: '#707070',
   },
   dayButtonTextActive: {
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '500',
     color: '#FFFFFF',
   },

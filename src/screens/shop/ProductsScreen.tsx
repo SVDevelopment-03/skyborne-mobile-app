@@ -725,8 +725,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingTop: Platform.OS === 'android' ? 55 : 38,
+    paddingHorizontal: 0,
+    paddingTop: Platform.OS === 'android' ? 44 : 16,
     paddingBottom: 16,
   },
   heroLeftWrap: {
@@ -756,6 +756,7 @@ const styles = StyleSheet.create({
   },
   heroEyebrow: {
     fontSize: 11,
+    lineHeight: 15,
     color: C.accent,
     fontFamily: 'Satoshi-Medium',
     letterSpacing: 2,
@@ -763,10 +764,10 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   heroTitle: {
-    fontSize: 30,
+    fontSize: 24,
     color: C.text,
     fontFamily: 'Satoshi-Bold',
-    lineHeight: 38,
+    lineHeight: 32,
     letterSpacing: -0.5,
   },
   cartButton: {
@@ -802,12 +803,13 @@ const styles = StyleSheet.create({
   cartBadgeText: {
     color: '#FFFFFF',
     fontSize: 9,
+    lineHeight: 12,
     fontFamily: 'Satoshi-Bold',
   },
 
   // ── Search ────────────────────────────────────────────────────────────────
   searchWrap: {
-    marginHorizontal: 20,
+    marginHorizontal: 0,
     borderWidth: 1.5,
     borderColor: C.border,
     borderRadius: 16,
@@ -839,12 +841,13 @@ const styles = StyleSheet.create({
   searchClear: {
     color: C.muted,
     fontSize: 13,
+    lineHeight: 17,
     paddingHorizontal: 4,
   },
 
   // ── Chips ─────────────────────────────────────────────────────────────────
   chipsWrap: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 0,
     paddingTop: 14,
     paddingBottom: 4,
     flexDirection: 'row',
@@ -869,6 +872,7 @@ const styles = StyleSheet.create({
   chipText: {
     color: C.sub,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
   },
   chipTextActive: {
@@ -879,7 +883,7 @@ const styles = StyleSheet.create({
   sortRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: 0,
     paddingTop: 12,
     paddingBottom: 4,
     gap: 8,
@@ -887,6 +891,7 @@ const styles = StyleSheet.create({
   sortLabel: {
     color: C.sub,
     fontSize: 13,
+    lineHeight: 17,
     fontFamily: 'Satoshi-Medium',
   },
   sortChip: {
@@ -904,6 +909,7 @@ const styles = StyleSheet.create({
   sortChipText: {
     color: C.sub,
     fontSize: 13,
+    lineHeight: 17,
     fontFamily: 'Satoshi-Regular',
   },
   sortChipTextActive: {
@@ -913,17 +919,18 @@ const styles = StyleSheet.create({
 
   // ── Count ────────────────────────────────────────────────────────────────
   countText: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 0,
     paddingTop: 12,
     paddingBottom: 6,
     color: C.muted,
     fontSize: 13,
+    lineHeight: 17,
     fontFamily: 'Satoshi-Regular',
   },
 
   // ── FlatList ──────────────────────────────────────────────────────────────
   listContent: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingBottom: 110,
     flexGrow: 1,
   },
@@ -976,6 +983,7 @@ const styles = StyleSheet.create({
   categoryBadgeText: {
     color: '#FFFFFF',
     fontSize: 11,
+    lineHeight: 15,
     fontFamily: 'Satoshi-Bold',
     letterSpacing: 0.3,
   },
@@ -1005,7 +1013,8 @@ const styles = StyleSheet.create({
   },
   cardPrice: {
     color: C.price,
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontFamily: 'Satoshi-Bold',
     letterSpacing: -0.3,
   },
@@ -1025,6 +1034,7 @@ const styles = StyleSheet.create({
   addBtnText: {
     color: '#FFFFFF',
     fontSize: 13.5,
+    lineHeight: 18,
     fontFamily: 'Satoshi-Bold',
     letterSpacing: 0.2,
   },
@@ -1054,11 +1064,12 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 14,
     fontFamily: 'Satoshi-Bold',
-    lineHeight: 16,
+    lineHeight: 19,
   },
   qtyValue: {
     color: C.text,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Bold',
     minWidth: 18,
     textAlign: 'center',
@@ -1106,20 +1117,23 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   emptyIcon: {
-    fontSize: 40,
+    fontSize: 32,
+    lineHeight: 42,
     marginBottom: 6,
   },
   emptyTitle: {
     color: C.text,
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Bold',
   },
   emptyText: {
     color: C.muted,
     fontSize: 13,
+    lineHeight: 17,
     fontFamily: 'Satoshi-Regular',
     textAlign: 'center',
-    paddingHorizontal: 40,
+    paddingHorizontal: 30,
   },
   footerLoader: {
     paddingVertical: 16,

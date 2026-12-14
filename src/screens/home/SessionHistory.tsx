@@ -10,7 +10,7 @@ import {
   Alert,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Star, Dumbbell, ArrowLeft, Video } from 'lucide-react-native';
+import { Dumbbell, ArrowLeft, Video } from 'lucide-react-native';
 import { Images } from '../../assets/images';
 import { usePastSessionsViewModel } from '../../viewmodels/usePastSessionsViewModel';
 import { useJoinMeeting } from '../../viewmodels/useJoinMeeting';
@@ -22,7 +22,7 @@ const SessionHistoryScreen = ({ navigation }: { navigation: any }) => {
   // Use usePastSessionsViewModel
   const { isLoading: isInitialLoading, fetchSessions } =
     usePastSessionsViewModel();
-  const { joinMeeting, isJoining } = useJoinMeeting();
+  const { getRecordingLink, isJoining } = useJoinMeeting();
 
   const [displayedItems, setDisplayedItems] = useState<any[]>([]);
   const [nextSkip, setNextSkip] = useState(0);
@@ -35,7 +35,7 @@ const SessionHistoryScreen = ({ navigation }: { navigation: any }) => {
     null,
   );
 
-  // Fetch first page on mount (server already returns attended sessions only)
+  // Fetch first page on mount: all past classes, each marked attended or missed
   useEffect(() => {
     let isMounted = true;
 
@@ -93,59 +93,46 @@ const SessionHistoryScreen = ({ navigation }: { navigation: any }) => {
     navigation.navigate('ClassDetails', { classId });
   };
 
-  const handleWatchRecording = async (session: any) => {
+  const playRecording = async (session: any) => {
+    setLoadingRecordingId(session._id);
+    try {
+      // Same short-lived playback link the class details screen and website use.
+      // getRecordingLink shows the server's reason itself when it fails.
+      const playbackUrl = await getRecordingLink(session._id);
+      if (!playbackUrl) return;
+      setVideoUrl(playbackUrl);
+      setShowVideoPlayer(true);
+      // The first replay of a missed class records attendance on the server.
+      setDisplayedItems(prev =>
+        prev.map(item =>
+          item._id === session._id ? { ...item, attended: true } : item,
+        ),
+      );
+    } finally {
+      setLoadingRecordingId(null);
+    }
+  };
+
+  const handleWatchRecording = (session: any) => {
     if (!session?._id) {
       Alert.alert('Error', 'Session ID is missing');
       return;
     }
 
-    setLoadingRecordingId(session._id);
-    let playbackUrl: string | null = null;
-
-    const candidates: string[] = [];
-    const recordingUrl = session?.recordingUrl;
-    const hasAccessToken =
-      typeof recordingUrl === 'string' && recordingUrl.includes('access_token=');
-    if (hasAccessToken) candidates.push(recordingUrl);
-
-    // Match web app behavior: call joinMeeting and use recordUrl
-    const result: any = await joinMeeting(session._id);
-    if (result?.recordUrl) candidates.push(result.recordUrl);
-
-    const isPlayable = async (url: string) => {
-      try {
-        const res = await fetch(url, {
-          method: 'GET',
-          headers: { Range: 'bytes=0-1' },
-        });
-        return res.status === 206 || res.status === 200;
-      } catch {
-        return false;
-      }
-    };
-
-    for (const url of candidates) {
-      if (!url) continue;
-      // eslint-disable-next-line no-await-in-loop
-      const ok = await isPlayable(url);
-      if (ok) {
-        playbackUrl = url;
-        break;
-      }
-    }
-
-    if (!playbackUrl) {
+    // Missed class: the server uses one class credit the first time it is replayed.
+    if (session.attended === false) {
       Alert.alert(
-        'Recording Unavailable',
-        'Recording not found for this session.',
+        'Watch Recording',
+        'You missed this class. Watching the recording uses 1 class credit (only the first time).',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Watch', onPress: () => playRecording(session) },
+        ],
       );
-      setLoadingRecordingId(null);
       return;
     }
 
-    setVideoUrl(playbackUrl);
-    setShowVideoPlayer(true);
-    setLoadingRecordingId(null);
+    playRecording(session);
   };
 
   const renderEmptyState = () => (
@@ -153,9 +140,9 @@ const SessionHistoryScreen = ({ navigation }: { navigation: any }) => {
       <View style={styles.emptyStateIconWrapper}>
         <Dumbbell size={80} color="#B95E82" strokeWidth={1.5} />
       </View>
-      <Text style={styles.emptyStateTitle}>No completed sessions yet</Text>
+      <Text style={styles.emptyStateTitle}>No past classes yet</Text>
       <Text style={styles.emptyStateDescription}>
-        Your completed classes will appear here
+        Your past classes and their recordings will appear here
       </Text>
       <TouchableOpacity
         style={styles.exploreButton}
@@ -186,10 +173,33 @@ const SessionHistoryScreen = ({ navigation }: { navigation: any }) => {
       {/* Session Content */}
       <View style={styles.sessionContent}>
         {/* Title and Instructor */}
-        <Text style={styles.sessionTitle}>{session.title}</Text>
-        <Text style={styles.sessionInstructor}>
-          {session.trainer?.name || 'Unknown Trainer'}
+        <Text style={styles.sessionTitle} numberOfLines={2}>
+          {session.title}
         </Text>
+        <View style={styles.instructorRow}>
+          <Text style={styles.sessionInstructor} numberOfLines={1}>
+            {session.trainer?.name || 'Unknown Trainer'}
+          </Text>
+          {typeof session.attended === 'boolean' ? (
+            <View
+              style={[
+                styles.attendanceBadge,
+                session.attended ? styles.attendedBadge : styles.missedBadge,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.attendanceBadgeText,
+                  session.attended
+                    ? styles.attendedBadgeText
+                    : styles.missedBadgeText,
+                ]}
+              >
+                {session.attended ? 'Attended' : 'Missed'}
+              </Text>
+            </View>
+          ) : null}
+        </View>
 
         {/* Session Details */}
         <View style={styles.sessionDetails}>
@@ -211,18 +221,22 @@ const SessionHistoryScreen = ({ navigation }: { navigation: any }) => {
           </View>
         </View>
 
-        <TouchableOpacity
-          style={styles.recordingButton}
-          onPress={() => handleWatchRecording(session)}
-          disabled={isJoining && loadingRecordingId === session._id}
-        >
-          <Video size={16} color="#B95E82" />
-          <Text style={styles.recordingButtonText}>
-            {isJoining && loadingRecordingId === session._id
-              ? 'Loading...'
-              : 'Watch Recording'}
-          </Text>
-        </TouchableOpacity>
+        {session.hasRecording === false ? (
+          <Text style={styles.noRecordingText}>Recording not available</Text>
+        ) : (
+          <TouchableOpacity
+            style={styles.recordingButton}
+            onPress={() => handleWatchRecording(session)}
+            disabled={!!loadingRecordingId}
+          >
+            <Video size={16} color="#B95E82" />
+            <Text style={styles.recordingButtonText}>
+              {isJoining && loadingRecordingId === session._id
+                ? 'Loading...'
+                : 'Watch Recording'}
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
     </TouchableOpacity>
   );
@@ -307,7 +321,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 35,
-    paddingBottom: 37,
+    paddingBottom: 28,
   },
   backButton: {
     width: 24,
@@ -317,8 +331,8 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     textAlign: 'center',
   },
@@ -336,12 +350,12 @@ const styles = StyleSheet.create({
     height: 120,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 30,
+    marginBottom: 22,
   },
   emptyStateTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     textAlign: 'center',
     marginBottom: 5,
@@ -352,7 +366,7 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     color: '#050505',
     textAlign: 'center',
-    marginBottom: 30,
+    marginBottom: 22,
   },
   exploreButton: {
     width: '100%',
@@ -378,7 +392,7 @@ const styles = StyleSheet.create({
   },
   sessionCard: {
     flexDirection: 'row',
-    height: 149,
+    alignItems: 'flex-start',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#ECECEC',
@@ -387,14 +401,14 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sessionImageContainer: {
-    width: 81,
-    height: 134,
+    width: 72,
+    height: 104,
     backgroundColor: '#FED4D4',
     borderRadius: 8,
     overflow: 'hidden',
-    marginLeft: 9,
-    marginTop: 8,
-    marginBottom: 7,
+    marginLeft: 10,
+    marginTop: 10,
+    marginBottom: 10,
   },
   sessionImage: {
     width: '100%',
@@ -402,30 +416,67 @@ const styles = StyleSheet.create({
   },
   sessionContent: {
     flex: 1,
-    paddingLeft: 23,
+    paddingLeft: 14,
     paddingRight: 11,
-    paddingTop: 16,
-    paddingBottom: 6,
+    paddingTop: 10,
+    paddingBottom: 12,
   },
   sessionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 16,
     lineHeight: 22,
     color: '#494949',
-    marginBottom: 6,
+    marginBottom: 4,
+  },
+  instructorRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 8,
   },
   sessionInstructor: {
+    flexShrink: 1,
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
     lineHeight: 19,
     color: '#050505',
-    marginBottom: 11,
+  },
+  attendanceBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 10,
+  },
+  attendedBadge: {
+    backgroundColor: '#E9F9EF',
+  },
+  missedBadge: {
+    backgroundColor: '#F5F5F5',
+  },
+  attendanceBadgeText: {
+    fontFamily: 'Satoshi-Medium',
+    fontSize: 11,
+    lineHeight: 15,
+  },
+  attendedBadgeText: {
+    color: '#1C9C56',
+  },
+  missedBadgeText: {
+    color: '#666666',
+  },
+  noRecordingText: {
+    fontFamily: 'Satoshi-Regular',
+    fontSize: 12,
+    lineHeight: 16,
+    color: '#959595',
+    paddingVertical: 6,
   },
   sessionDetails: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 21,
-    marginBottom: 14.5,
+    rowGap: 4,
+    gap: 12,
+    marginBottom: 10,
   },
   detailItem: {
     flexDirection: 'row',
@@ -493,11 +544,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 40,
+    paddingVertical: 30,
   },
   loadingText: {
     marginTop: 12,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
@@ -510,6 +562,7 @@ const styles = StyleSheet.create({
   loadingMoreText: {
     marginLeft: 10,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
@@ -519,6 +572,7 @@ const styles = StyleSheet.create({
   },
   endOfListText: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#959595',
     fontFamily: 'Satoshi-Regular',
   },

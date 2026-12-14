@@ -171,7 +171,8 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   backIcon: {
-    fontSize: 28,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#3A3A3A',
   },
   progressTrack: {
@@ -179,7 +180,7 @@ const styles = StyleSheet.create({
     height: 6,
     backgroundColor: '#E6E6E6',
     borderRadius: 3,
-    marginHorizontal: 72,
+    marginHorizontal: 54,
   },
   progressFill: {
     width: '85%', // later step than inspiration screen
@@ -191,24 +192,26 @@ const styles = StyleSheet.create({
     marginTop: 24, // Title positioned 28dp below progress indicator (adjusting for nav and progress)
   },
   title: {
-    fontSize: 30,
+    fontSize: 24,
     fontFamily: 'Satoshi-Bold',
     color: '#3D4C5E', // dark gray
     textAlign: 'center',
-    lineHeight: 26 * 1.25,
+    lineHeight: 32 * 1.25,
   },
   subtitle: {
     marginTop: 10,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Regular',
     color: '#494949', // medium gray
     textAlign: 'center',
   },
   questionBlock: {
-    marginTop: 45,
+    marginTop: 34,
   },
   questionLabel: {
     fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Bold',
     color: '#494949', // dark gray
     textAlign: 'left',
@@ -238,6 +241,7 @@ const styles = StyleSheet.create({
   binaryButtonText: {
     paddingLeft: 12,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     color: '#000000', // dark gray
   },
@@ -261,6 +265,7 @@ const styles = StyleSheet.create({
   gridCardText: {
     paddingLeft: 12,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     color: '#000000',
   },
@@ -281,6 +286,7 @@ const styles = StyleSheet.create({
   },
   verticalCardText: {
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     color: '#000000',
   },
@@ -291,8 +297,8 @@ const styles = StyleSheet.create({
   },
   // CTA Button
   ctaButtonContainer: {
-    marginTop: 52,
-    paddingBottom: 46, // Matches root bottom padding
+    marginTop: 39,
+    paddingBottom: 34, // Matches root bottom padding
   },
 });
 

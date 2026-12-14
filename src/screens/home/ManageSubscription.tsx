@@ -219,11 +219,18 @@ const ManageSubscriptionsScreen = ({ navigation }: { navigation: any }) => {
 
   // total used credits logic
   const total = user?.totalClassCredits ?? 0;
-  const used =
-    total -
-    ((user?.classCredits?.yoga ?? 0) +
-      (user?.classCredits?.zumba ?? 0) +
-      (user?.classCredits?.specialty ?? 0));
+  // Clamp to 0..total: members without a plan can still carry leftover
+  // credits, which made this show "-1 of 0 used".
+  const used = Math.min(
+    total,
+    Math.max(
+      0,
+      total -
+        ((user?.classCredits?.yoga ?? 0) +
+          (user?.classCredits?.zumba ?? 0) +
+          (user?.classCredits?.specialty ?? 0)),
+    ),
+  );
   const progressPercent = total > 0 ? (used / total) * 100 : 0;
 
   // const billingInfo: BillingInfo[] = [
@@ -578,13 +585,15 @@ const ManageSubscriptionsScreen = ({ navigation }: { navigation: any }) => {
                 {isPlanActive ? `${user?.totalClassCredits ?? 0} live sessions` : 'No active plan'}
               </Text>
             </View>
-            <View style={styles.featureItem}>
-              <Image
-                source={SubscriptionImages.playIcon}
-                style={styles.featureIcon}
-              />
-              <Text style={styles.featureText}>Unlimited replays</Text>
-            </View>
+            {isPlanActive ? (
+              <View style={styles.featureItem}>
+                <Image
+                  source={SubscriptionImages.playIcon}
+                  style={styles.featureIcon}
+                />
+                <Text style={styles.featureText}>Class recordings</Text>
+              </View>
+            ) : null}
           </View>
         </LinearGradient>
 
@@ -783,7 +792,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 55,
-    paddingBottom: 41,
+    paddingBottom: 31,
   },
   backButton: {
     width: 24,
@@ -814,12 +823,12 @@ const styles = StyleSheet.create({
   },
   // Current Plan Card
   planCard: {
-    minHeight: 230,
+    minHeight: 170,
     borderRadius: 12,
     paddingLeft: 18,
     paddingRight: 18,
     paddingVertical: 20,
-    marginBottom: 27,
+    marginBottom: 20,
     marginHorizontal: 21,
   },
   planHeader: {
@@ -846,7 +855,7 @@ const styles = StyleSheet.create({
     borderRadius: 158.478,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingRight: 34,
+    paddingRight: 26,
   },
   diamondText: {
     fontFamily: 'Satoshi-Medium',
@@ -907,8 +916,8 @@ const styles = StyleSheet.create({
   },
   sessionTitle: {
     fontFamily: 'Satoshi-Medium',
-    fontSize: 18,
-    lineHeight: 28,
+    fontSize: 16,
+    lineHeight: 25,
     color: '#000000',
   },
   sessionRemaining: {
@@ -936,9 +945,9 @@ const styles = StyleSheet.create({
     borderColor: '#ECECEC',
     borderRadius: 17.52,
     paddingHorizontal: 22,
-    paddingTop: 28,
+    paddingTop: 21,
     paddingBottom: 6,
-    marginBottom: 27,
+    marginBottom: 20,
   },
   billingTitle: {
     fontFamily: 'Satoshi-Bold',
@@ -971,8 +980,8 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: '#494949',
     opacity: 0.1,
-    marginTop: 10,
-    marginBottom: 16,
+    marginTop: 4,
+    marginBottom: 4,
   },
   // Settings Options
   settingsContainer: {
@@ -982,18 +991,18 @@ const styles = StyleSheet.create({
     borderColor: '#ECECEC',
     borderRadius: 17.52,
     paddingHorizontal: 22,
-    marginBottom: 40,
-    paddingTop: 28,
+    marginBottom: 30,
+    paddingTop: 21,
     paddingBottom: 8,
   },
   settingItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 66,
+    height: 56,
   },
   settingIconContainer: {
-    width: 38,
-    height: 38,
+    width: 36,
+    height: 36,
     backgroundColor: '#FFE8E8',
     borderRadius: 5,
     justifyContent: 'center',
@@ -1029,7 +1038,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 12,
-    marginBottom: 40,
+    marginBottom: 30,
   },
   cancelButtonText: {
     fontFamily: 'Satoshi-Medium',
@@ -1055,7 +1064,8 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#111827',
     marginBottom: 10,
   },
@@ -1073,6 +1083,7 @@ const styles = StyleSheet.create({
   modalLabel: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 13,
+    lineHeight: 17,
     color: '#374151',
     marginBottom: 8,
   },
@@ -1089,6 +1100,7 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
     fontFamily: 'Satoshi-Regular',
     fontSize: 13,
+    lineHeight: 17,
     color: '#111827',
   },
   modalTextAreaError: {
@@ -1103,6 +1115,7 @@ const styles = StyleSheet.create({
   modalHintText: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 11,
+    lineHeight: 15,
     color: '#9CA3AF',
   },
   modalButtonRow: {
@@ -1123,6 +1136,7 @@ const styles = StyleSheet.create({
   modalSecondaryButtonText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 13,
+    lineHeight: 17,
     color: '#374151',
   },
   modalPrimaryButton: {
@@ -1139,6 +1153,7 @@ const styles = StyleSheet.create({
   modalPrimaryButtonText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 13,
+    lineHeight: 17,
     color: '#FFFFFF',
   },
   bottomSpacer: {
@@ -1150,13 +1165,15 @@ const styles = StyleSheet.create({
     marginVertical: 24,
   },
   appleSectionTitle: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
     color: '#1F1F1F',
     marginBottom: 8,
   },
   appleSectionSubtitle: {
     fontSize: 13,
+    lineHeight: 17,
     color: '#6B6B6B',
     marginBottom: 16,
   },
@@ -1178,22 +1195,26 @@ const styles = StyleSheet.create({
   },
   productName: {
     fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
     color: '#FFF',
     marginBottom: 4,
   },
   productBillingType: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#F0F0F0',
   },
   productPrice: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     fontWeight: '700',
     color: '#FFF',
     marginBottom: 8,
   },
   productPlan: {
     fontSize: 12,
+    lineHeight: 16,
     fontWeight: '600',
     color: '#F0F0F0',
     marginBottom: 12,
@@ -1211,6 +1232,7 @@ const styles = StyleSheet.create({
   purchaseButtonText: {
     color: '#B95E82',
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '600',
   },
   restoreButton: {
@@ -1225,6 +1247,7 @@ const styles = StyleSheet.create({
   restoreButtonText: {
     color: '#B95E82',
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '600',
   },
 });

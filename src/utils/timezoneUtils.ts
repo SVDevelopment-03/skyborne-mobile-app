@@ -10,6 +10,12 @@ dayjs.extend(timezonePlugin);
 
 const API_BASE_URL = APP_API_BASE_URL;
 
+// Joins the base URL and a path with exactly one "/". API_BASE_URL ends in
+// "/" and paths start with "/"; a plain template gave ".../api/v1//me", which
+// the server answered with 404, so the member's real region was never found.
+const apiUrl = (path: string): string =>
+  `${API_BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
+
 type LoggedInUserRegion = {
   region: string | null;
   code: string | null;
@@ -172,7 +178,7 @@ export const fetchLoggedInUserRegion = async (
     const tokenPreview = token.substring(0, 20) + '...';
     console.log('🔑 Making /me request with token:', tokenPreview, 'to', API_BASE_URL);
 
-    const response = await axios.get(`${API_BASE_URL}${path}`, {
+    const response = await axios.get(apiUrl(path), {
       headers: { 
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
@@ -237,14 +243,14 @@ export const fetchLoggedInUserCountryRegion = async (): Promise<LoggedInUserCoun
     console.log('🔄 Fetching user country/region from API_BASE_URL:', API_BASE_URL);
 
     const [userRes, countriesRes] = await Promise.all([
-      axios.get(`${API_BASE_URL}/me`, { 
+      axios.get(apiUrl('/me'), {
         headers,
         timeout: 5000,
       }).catch(err => {
         console.warn('⚠️ Failed to fetch /me endpoint:', err?.response?.status, err?.message);
         return null;
       }),
-      axios.get(`${API_BASE_URL}/countries`, {
+      axios.get(apiUrl('/countries'), {
         headers,
         params: { page: 1, limit: 1000, search: '' },
         timeout: 5000,
@@ -356,7 +362,7 @@ export const fetchLoggedInUserCountryRegion = async (): Promise<LoggedInUserCoun
     if (!matchedCountry && (country || countryCode)) {
       const searchKey = (country || countryCode).trim();
       try {
-        const searchRes = await axios.get(`${API_BASE_URL}/countries`, {
+        const searchRes = await axios.get(apiUrl('/countries'), {
           headers,
           params: { page: 1, limit: 50, search: searchKey },
           timeout: 5000,

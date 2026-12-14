@@ -318,7 +318,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   backIcon: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#3A3A3A',
   },
   appBarCenter: {
@@ -335,6 +336,7 @@ const styles = StyleSheet.create({
   },
   appName: {
     fontSize: 15,
+    lineHeight: 20,
     color: '#3A3A3A',
     fontFamily: FontFamilies.SatoshiMedium,
   },
@@ -345,13 +347,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#494949',
     marginBottom: 8,
     fontFamily: FontFamilies.SatoshiBold,
   },
   label: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     marginBottom: 6,
     marginTop: 8,
@@ -361,7 +365,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   passwordInput: {
-    paddingRight: 50,
+    paddingRight: 38,
   },
   eyeIcon: {
     position: 'absolute',
@@ -392,6 +396,7 @@ const styles = StyleSheet.create({
   },
   termsText: {
     fontSize: 13,
+    lineHeight: 17,
     color: '#0A0A0A',
     fontFamily: FontFamilies.SatoshiMedium,
   },
@@ -402,12 +407,14 @@ const styles = StyleSheet.create({
   errorText: {
     color: '#ef4444',
     fontSize: 12,
+    lineHeight: 16,
     marginTop: 4,
     marginLeft: 6,
   },
   termsErrorText: {
     color: '#ef4444',
     fontSize: 12,
+    lineHeight: 16,
     marginTop: 4,
     marginBottom: 6,
     textAlign: 'center',
@@ -420,11 +427,13 @@ const styles = StyleSheet.create({
   },
   loginText: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#0A0A0A',
     fontFamily: FontFamilies.SatoshiRegular,
   },
   loginLink: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#B95E82',
     fontFamily: FontFamilies.SatoshiMedium,
   },

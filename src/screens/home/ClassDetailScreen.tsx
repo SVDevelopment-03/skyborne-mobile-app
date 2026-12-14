@@ -564,6 +564,7 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 16,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
@@ -580,7 +581,8 @@ const styles = StyleSheet.create({
   },
 
   errorTitle: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     fontWeight: '700',
     color: '#D32F2F',
     marginBottom: 8,
@@ -588,6 +590,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     textAlign: 'center',
     marginBottom: 24,
@@ -596,12 +599,13 @@ const styles = StyleSheet.create({
   retryButton: {
     backgroundColor: '#B95E82',
     paddingVertical: 12,
-    paddingHorizontal: 32,
+    paddingHorizontal: 24,
     borderRadius: 40,
   },
   retryButtonText: {
     color: '#FFFFFF',
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '600',
     fontFamily: 'Satoshi-Medium',
   },
@@ -612,6 +616,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
     marginBottom: 16,
     fontFamily: 'Satoshi-Regular',
@@ -625,6 +630,7 @@ const styles = StyleSheet.create({
   backToHomeButtonText: {
     color: '#FFFFFF',
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '600',
     fontFamily: 'Satoshi-Medium',
   },
@@ -636,7 +642,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 35,
-    paddingBottom: 25,
+    paddingBottom: 19,
   },
   backButton: {
     width: 24,
@@ -646,8 +652,8 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     textAlign: 'center',
     color: '#494949',
   },
@@ -674,6 +680,7 @@ const styles = StyleSheet.create({
   },
   placeholderText: {
     fontSize: 16,
+    lineHeight: 21,
     color: '#B95E82',
     fontFamily: 'Satoshi-Regular',
   },
@@ -703,6 +710,7 @@ const styles = StyleSheet.create({
   badgeText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 13,
+    lineHeight: 17,
     color: '#FFFFFF',
     letterSpacing: 0.6,
   },
@@ -742,8 +750,8 @@ const styles = StyleSheet.create({
 
   className: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     marginBottom: 8,
   },
@@ -759,10 +767,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 121,
     marginHorizontal: 16,
-    marginBottom: 28,
+    marginBottom: 21,
     backgroundColor: '#FFFFFF',
     borderRadius: 8,
-    paddingHorizontal: 36,
+    paddingHorizontal: 27,
     paddingVertical: 17,
     justifyContent: 'space-between',
   },
@@ -780,7 +788,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   detailIconEmoji: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
   },
   detailLabel: {
     fontFamily: 'Satoshi-Regular',
@@ -802,12 +811,12 @@ const styles = StyleSheet.create({
   /* SECTIONS */
   section: {
     paddingHorizontal: 16,
-    marginBottom: 44,
+    marginBottom: 33,
   },
   sectionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 18,
-    lineHeight: 24,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
     marginBottom: 13,
   },
@@ -817,7 +826,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Outfit-Regular',
     fontSize: 16,
     fontWeight: '400',
-    lineHeight: 20,
+    lineHeight: 21,
     color: 'rgba(26, 28, 32, 0.8)',
     marginBottom: 4,
   },
@@ -825,7 +834,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Outfit-Medium',
     fontSize: 16,
     fontWeight: '500',
-    lineHeight: 20,
+    lineHeight: 21,
     color: '#B95E82',
   },
 
@@ -839,7 +848,7 @@ const styles = StyleSheet.create({
   needItem: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 13,
-    lineHeight: 15.6,
+    lineHeight: 17,
     color: '#494949',
     marginBottom: 7.59,
   },

@@ -311,14 +311,14 @@ const styles = StyleSheet.create({
   successAnimation: {
     width: 150,
     height: 150,
-    marginTop: 30,
+    marginTop: 22,
     marginBottom: 16,
   },
   // Title and Description
   title: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 25,
-    lineHeight: 28,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#494949',
     textAlign: 'center',
     marginBottom: 9,
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
     color: 'rgba(5, 5, 5, 0.8)',
     textAlign: 'center',
     width: 267,
-    marginBottom: 30,
+    marginBottom: 22,
   },
   // Rating Card
   ratingCard: {
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 30,
+    marginBottom: 22,
   },
   ratingQuestion: {
     fontFamily: 'Satoshi-Medium',
@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 340,
     paddingHorizontal: 0,
-    marginBottom: 30,
+    marginBottom: 22,
   },
   feelingCard: {
     width: 79,
@@ -421,6 +421,7 @@ const styles = StyleSheet.create({
   optional: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 13,
+    lineHeight: 17,
     color: '#767676',
   },
   commentInputContainer: {
@@ -443,6 +444,7 @@ const styles = StyleSheet.create({
   characterCount: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 12,
+    lineHeight: 16,
     color: '#999999',
     textAlign: 'right',
     marginTop: 6,

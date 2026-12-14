@@ -338,32 +338,32 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: C.border,
     backgroundColor: C.bg,
-    marginTop: 40,
+    marginTop: 30,
   },
   backBtn: {
     width: 38, height: 38, borderRadius: 19,
     backgroundColor: C.surface, borderWidth: 1, borderColor: C.border,
     alignItems: 'center', justifyContent: 'center',
   },
-  headerTitle: { fontSize: 17, color: C.text, fontFamily: 'Satoshi-Bold', letterSpacing: -0.2 },
+  headerTitle: { fontSize: 17, lineHeight: 23, color: C.text, fontFamily: 'Satoshi-Bold', letterSpacing: -0.2 },
   headerSpacer: { width: 70 },
   clearBtn: {
     minWidth: 70, height: 32, paddingHorizontal: 12, borderRadius: 16,
     borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center',
     backgroundColor: C.surface,
   },
-  clearText: { color: C.accent, fontSize: 13, fontFamily: 'Satoshi-Medium' },
+  clearText: { color: C.accent, fontSize: 13, lineHeight: 17, fontFamily: 'Satoshi-Medium' },
 
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 32 },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 24 },
   emptyIconWrap: {
     width: 88, height: 88, borderRadius: 44,
     backgroundColor: C.surface, borderWidth: 1, borderColor: C.border,
     alignItems: 'center', justifyContent: 'center', marginBottom: 20,
   },
-  emptyTitle: { color: C.text, fontSize: 22, fontFamily: 'Satoshi-Bold', letterSpacing: -0.3, textAlign: 'center' },
-  emptySub: { marginTop: 8, color: C.sub, fontSize: 15, textAlign: 'center', fontFamily: 'Satoshi-Regular', lineHeight: 22, marginBottom: 28 },
+  emptyTitle: { color: C.text, fontSize: 18, lineHeight: 24, fontFamily: 'Satoshi-Bold', letterSpacing: -0.3, textAlign: 'center' },
+  emptySub: { marginTop: 8, color: C.sub, fontSize: 15, textAlign: 'center', fontFamily: 'Satoshi-Regular', lineHeight: 22, marginBottom: 21 },
   shopBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 48, paddingHorizontal: 24, borderRadius: 24, backgroundColor: C.accent },
-  shopBtnText: { color: '#FFFFFF', fontSize: 15, fontFamily: 'Satoshi-Bold' },
+  shopBtnText: { color: '#FFFFFF', fontSize: 15, lineHeight: 20, fontFamily: 'Satoshi-Bold' },
   loginBtn: {
     marginTop: 12,
     height: 44,
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  loginBtnText: { color: C.accent, fontSize: 14, fontFamily: 'Satoshi-Bold' },
+  loginBtnText: { color: C.accent, fontSize: 14, lineHeight: 19, fontFamily: 'Satoshi-Bold' },
 
   listContent: { padding: 16, paddingBottom: 240, gap: 12 },
 
@@ -392,13 +392,13 @@ const styles = StyleSheet.create({
   itemTopRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 },
   itemName: { flex: 1, color: C.text, fontSize: 16, fontFamily: 'Satoshi-Bold', lineHeight: 22, letterSpacing: -0.1 },
   deleteBtn: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  itemUnitPrice: { marginTop: 5, color: C.sub, fontSize: 13.5, fontFamily: 'Satoshi-Regular' },
+  itemUnitPrice: { marginTop: 5, color: C.sub, fontSize: 13.5, lineHeight: 18, fontFamily: 'Satoshi-Regular' },
   itemBottomRow: { marginTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   qtyControls: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: C.border, borderRadius: 999, overflow: 'hidden' },
   qtyBtn: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center', backgroundColor: C.bg },
   qtyBtnDisabled: { opacity: 0.4 },
-  qtyText: { minWidth: 34, textAlign: 'center', color: C.text, fontSize: 14.5, fontFamily: 'Satoshi-Bold' },
-  itemTotal: { color: C.accent, fontSize: 18, fontFamily: 'Satoshi-Bold', letterSpacing: -0.2 },
+  qtyText: { minWidth: 34, textAlign: 'center', color: C.text, fontSize: 14.5, lineHeight: 19, fontFamily: 'Satoshi-Bold' },
+  itemTotal: { color: C.accent, fontSize: 16, lineHeight: 21, fontFamily: 'Satoshi-Bold', letterSpacing: -0.2 },
 
   summaryCard: {
     position: 'absolute', left: 0, right: 0, bottom: 0,
@@ -408,19 +408,19 @@ const styles = StyleSheet.create({
   },
   summaryInner: { gap: 8, marginBottom: 14 },
   summaryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  summaryLabel: { color: C.sub, fontSize: 15, fontFamily: 'Satoshi-Regular' },
-  summaryValue: { color: C.text, fontSize: 15, fontFamily: 'Satoshi-Medium' },
-  summaryFree: { color: C.success, fontSize: 15, fontFamily: 'Satoshi-Medium' },
+  summaryLabel: { color: C.sub, fontSize: 15, lineHeight: 20, fontFamily: 'Satoshi-Regular' },
+  summaryValue: { color: C.text, fontSize: 15, lineHeight: 20, fontFamily: 'Satoshi-Medium' },
+  summaryFree: { color: C.success, fontSize: 15, lineHeight: 20, fontFamily: 'Satoshi-Medium' },
   summaryDivider: { height: 1, backgroundColor: C.border, marginVertical: 2 },
-  summaryTotalLabel: { color: C.text, fontSize: 16, fontFamily: 'Satoshi-Bold' },
-  summaryTotalValue: { color: C.accent, fontSize: 22, fontFamily: 'Satoshi-Bold', letterSpacing: -0.4 },
+  summaryTotalLabel: { color: C.text, fontSize: 16, lineHeight: 21, fontFamily: 'Satoshi-Bold' },
+  summaryTotalValue: { color: C.accent, fontSize: 18, lineHeight: 24, fontFamily: 'Satoshi-Bold', letterSpacing: -0.4 },
 
   checkoutBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
     height: 52, borderRadius: 26, backgroundColor: C.accent,
     shadowColor: C.accent, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 10, elevation: 5,
   },
-  checkoutBtnText: { color: '#FFFFFF', fontSize: 16, fontFamily: 'Satoshi-Bold', letterSpacing: 0.1 },
+  checkoutBtnText: { color: '#FFFFFF', fontSize: 16, lineHeight: 21, fontFamily: 'Satoshi-Bold', letterSpacing: 0.1 },
 });
 
 export default CartScreen;

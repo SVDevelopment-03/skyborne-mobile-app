@@ -223,20 +223,20 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 16,
     marginTop: 87,
-    marginBottom: 25,
+    marginBottom: 19,
   },
   headerTitle: {
     fontFamily: 'Satoshi',
     fontWeight: '700',
-    fontSize: 30,
-    lineHeight: 33,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#494949',
   },
 
   // Search Bar - top: 145px in Figma
   searchContainer: {
     marginHorizontal: 16,
-    marginBottom: 31, // Space to banner (219 - 145 - 43)
+    marginBottom: 23, // Space to banner (219 - 145 - 43)
     height: 43,
     backgroundColor: 'rgba(173, 173, 173, 0.21)',
     borderRadius: 7,
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Outfit',
     fontWeight: '400',
     fontSize: 12,
-    lineHeight: 15,
+    lineHeight: 16,
     letterSpacing: -0.1,
     color: '#959595',
     paddingVertical: 0,
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
   // Quick Start Banner - top: 219px, width: 358px, height: 172px
   quickStartBanner: {
     marginHorizontal: 16,
-    marginBottom: 48, // Space to "Trending for You" (439 - 219 - 172)
+    marginBottom: 36, // Space to "Trending for You" (439 - 219 - 172)
     height: 172,
     borderRadius: 8,
     overflow: 'hidden',
@@ -299,8 +299,8 @@ const styles = StyleSheet.create({
   bannerTitle: {
     fontFamily: 'Satoshi',
     fontWeight: '700',
-    fontSize: 20.1125,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     width: 105,
     color: '#FFFFFF',
     marginBottom: 10,
@@ -335,12 +335,12 @@ const styles = StyleSheet.create({
   // Section Headers
   sectionHeader: {
     paddingHorizontal: 16,
-    marginBottom: 25, // Space to categories (486 - 439 - 22)
+    marginBottom: 19, // Space to categories (486 - 439 - 22)
   },
   sectionHeaderWithAction: {
     paddingHorizontal: 16,
-    marginBottom: 34, // Space to sessions list (944 - 888 - 31)
-    marginTop: 48, // Space from categories end (888 - 486 - 354)
+    marginBottom: 26, // Space to sessions list (944 - 888 - 31)
+    marginTop: 36, // Space from categories end (888 - 486 - 354)
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -348,8 +348,8 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: 'Satoshi',
     fontWeight: '700',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
   },
   viewAllText: {
@@ -405,8 +405,8 @@ const styles = StyleSheet.create({
   categoryTitle: {
     fontFamily: 'Satoshi',
     fontWeight: '700',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#FFFFFF',
     marginBottom: 7,
   },
@@ -425,13 +425,13 @@ const styles = StyleSheet.create({
   sessionCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 31, // Calculated from spacing between items
+    marginBottom: 23, // Calculated from spacing between items
   },
   sessionImageContainer: {
     width: 111,
     height: 99,
     borderRadius: 6,
-    marginRight: 25,
+    marginRight: 19,
     overflow: 'hidden',
   },
   sessionImage: {
@@ -449,8 +449,8 @@ const styles = StyleSheet.create({
   sessionTitle: {
     fontFamily: 'Satoshi',
     fontWeight: '700',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     marginBottom: 6,
   },

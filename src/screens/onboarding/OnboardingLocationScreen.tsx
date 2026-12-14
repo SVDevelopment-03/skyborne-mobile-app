@@ -662,15 +662,16 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   backIcon: {
-    fontSize: 28,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#3A3A3A',
   },
   title: {
     width: 263,
     height: 66,
     fontFamily: 'Satoshi-Bold',
-    fontSize: 30,
-    lineHeight: 33,
+    fontSize: 24,
+    lineHeight: 32,
     letterSpacing: 0,
     textAlign: 'center',
     color: '#494949',
@@ -687,7 +688,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   formSection: {
-    marginTop: 68,
+    marginTop: 51,
     overflow: 'visible',
   },
   formScrollContent: {
@@ -696,7 +697,7 @@ const styles = StyleSheet.create({
   fieldLabel: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 16,
-    lineHeight: 18,
+    lineHeight: 21,
     color: '#494949',
     textAlign: 'left',
     width: 111,
@@ -735,7 +736,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
-    lineHeight: 15.4,
+    lineHeight: 19,
     color: '#000000B2',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -776,7 +777,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
-    lineHeight: 15.4,
+    lineHeight: 19,
     color: '#000000B2',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -790,13 +791,13 @@ const styles = StyleSheet.create({
   dropdownText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
-    lineHeight: 15.4,
+    lineHeight: 19,
     color: '#000000B2',
   },
   dropdownPlaceholder: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
-    lineHeight: 15.4,
+    lineHeight: 19,
     color: '#000000B2',
   },
   dropdownIcon: {
@@ -805,7 +806,7 @@ const styles = StyleSheet.create({
     tintColor: '#8A95A5',
   },
   ctaButtonContainer: {
-    marginTop: 40,
+    marginTop: 30,
     paddingBottom: 24,
   },
   countryDropdown: {

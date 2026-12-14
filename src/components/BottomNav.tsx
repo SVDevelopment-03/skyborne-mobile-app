@@ -153,10 +153,12 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 12,
+    lineHeight: 16,
     marginTop: 2,
   },
   labelCompact: {
     fontSize: 11,
+    lineHeight: 15,
     marginTop: 2,
   },
   active: {

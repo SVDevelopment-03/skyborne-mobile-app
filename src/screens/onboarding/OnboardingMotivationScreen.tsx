@@ -127,7 +127,8 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   backIcon: {
-    fontSize: 28,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#3A3A3A',
   },
   progressTrack: {
@@ -135,7 +136,7 @@ const styles = StyleSheet.create({
     height: 6,
     backgroundColor: '#E6E6E6',
     borderRadius: 3,
-    marginHorizontal: 72,
+    marginHorizontal: 54,
     marginTop: 7,
   },
   progressFill: {
@@ -151,8 +152,8 @@ const styles = StyleSheet.create({
     width: 263,
     height: 66,
     fontFamily: 'Satoshi-Bold',
-    fontSize: 30,
-    lineHeight: 33,
+    fontSize: 24,
+    lineHeight: 32,
     letterSpacing: 0,
     textAlign: 'center',
     color: '#494949',
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   optionsGroup: {
-    marginTop: 38,
+    marginTop: 28,
     gap: 16,
     marginBottom: 15,
   },
@@ -189,7 +190,8 @@ const styles = StyleSheet.create({
     opacity: 1,
   },
   icon: {
-    fontSize: 26,
+    fontSize: 20,
+    lineHeight: 26,
   },
   textContent: {
     marginLeft: 14,
@@ -200,7 +202,7 @@ const styles = StyleSheet.create({
     height: 15,
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
-    lineHeight: 15,
+    lineHeight: 19,
     letterSpacing: 0,
     color: '#000000',
     opacity: 1,
@@ -210,14 +212,14 @@ const styles = StyleSheet.create({
     marginTop: 7,
     fontFamily: 'Satoshi-Regular',
     fontSize: 13,
-    lineHeight: 13,
+    lineHeight: 17,
     letterSpacing: 0,
     color: '#494949',
     opacity: 1,
   },
   ctaButtonContainer: {
     marginTop: 'auto',
-    paddingBottom: 30,
+    paddingBottom: 22,
   },
 });
 

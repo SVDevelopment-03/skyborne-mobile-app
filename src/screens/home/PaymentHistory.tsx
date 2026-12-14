@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 35,
-    paddingBottom: 39,
+    paddingBottom: 29,
   },
   headerLeft: {
     flexDirection: 'row',
@@ -256,8 +256,8 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     marginLeft: 15,
   },
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     paddingHorizontal: 16,
-    marginBottom: 30,
+    marginBottom: 22,
   },
   statCard: {
     width: '48%',
@@ -289,8 +289,8 @@ const styles = StyleSheet.create({
   },
   statValue: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 28,
+    fontSize: 18,
+    lineHeight: 25,
     color: '#000000',
     textAlign: 'center',
     marginBottom: 5,
@@ -304,12 +304,12 @@ const styles = StyleSheet.create({
   },
   paymentsSection: {
     paddingHorizontal: 16,
-    marginBottom: 40,
+    marginBottom: 30,
   },
   sectionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 18,
-    lineHeight: 22,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
     marginBottom: 16,
   },
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   paymentAmount: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 16,
-    lineHeight: 20,
+    lineHeight: 21,
     color: '#1A1A1A',
     marginBottom: 6,
   },
@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
   statusText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 11,
-    lineHeight: 14,
+    lineHeight: 15,
   },
   paymentFooter: {
     borderTopWidth: 1,

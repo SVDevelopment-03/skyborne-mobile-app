@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 30,
+    marginBottom: 22,
   },
   backButton: {
     width: 40,
@@ -308,7 +308,8 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
   },
   iconContainer: {
@@ -321,8 +322,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 24,
-    lineHeight: 30,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#494949',
     textAlign: 'center',
     marginBottom: 20,
@@ -333,22 +334,25 @@ const styles = StyleSheet.create({
     borderColor: '#B95E82',
     borderRadius: 10,
     padding: 16,
-    marginBottom: 30,
+    marginBottom: 22,
   },
   alertText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     marginBottom: 4,
   },
   changeEmail: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
+    lineHeight: 19,
     color: '#B95E82',
   },
   otpLabel: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
     marginBottom: 16,
   },
@@ -365,21 +369,24 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'transparent',
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     textAlign: 'center',
   },
   resendContainer: {
-    marginBottom: 40,
+    marginBottom: 30,
   },
   timerText: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
+    lineHeight: 19,
     color: '#6A7282',
   },
   resendText: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
+    lineHeight: 19,
     color: '#6A7282',
   },
   resendLink: {

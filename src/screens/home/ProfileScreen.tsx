@@ -775,7 +775,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 55,
-    paddingBottom: 39,
+    paddingBottom: 29,
   },
   avatar: {
     marginLeft: 10,
@@ -789,7 +789,8 @@ const styles = StyleSheet.create({
 
   avatarText: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
   },
 
@@ -809,14 +810,14 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     marginLeft: 15,
   },
   profileCard: {
     marginHorizontal: 16,
-    marginBottom: 30,
+    marginBottom: 22,
     height: 92,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
@@ -836,7 +837,7 @@ const styles = StyleSheet.create({
   },
   profileName: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 18,
+    fontSize: 16,
     lineHeight: 21,
     color: '#494949',
     marginBottom: 3,
@@ -860,7 +861,7 @@ const styles = StyleSheet.create({
   tooltipText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
-    lineHeight: 18,
+    lineHeight: 19,
     color: '#494949',
     textAlign: 'center',
   },
@@ -896,7 +897,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
-    marginBottom: 35,
+    marginBottom: 26,
   },
   editIcon: {
     width: 18,
@@ -906,7 +907,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     paddingHorizontal: 16,
-    marginBottom: 40,
+    marginBottom: 30,
   },
   statCard: {
     width: '48%',
@@ -930,15 +931,15 @@ const styles = StyleSheet.create({
   },
   statValue: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 25,
-    lineHeight: 28,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#000000',
     textAlign: 'center',
     marginBottom: 5,
   },
   planStatValue: {
     fontSize: 16,
-    lineHeight: 20,
+    lineHeight: 21,
   },
   statLabel: {
     fontFamily: 'Satoshi-Medium',
@@ -953,13 +954,13 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
   },
   progressList: {
     paddingHorizontal: 16,
-    marginBottom: 40,
+    marginBottom: 30,
   },
   progressCard: {
     height: 92,
@@ -979,8 +980,8 @@ const styles = StyleSheet.create({
   },
   progressTitle: {
     fontFamily: 'Satoshi-Medium',
-    fontSize: 18,
-    lineHeight: 28,
+    fontSize: 16,
+    lineHeight: 25,
     color: '#000000',
   },
   progressInfo: {
@@ -1011,8 +1012,8 @@ const styles = StyleSheet.create({
   },
   emptyProgressContainer: {
     paddingHorizontal: 16,
-    paddingVertical: 30,
-    marginBottom: 40,
+    paddingVertical: 22,
+    marginBottom: 30,
     alignItems: 'center',
   },
   emptyProgressText: {
@@ -1024,7 +1025,7 @@ const styles = StyleSheet.create({
   },
   sessionList: {
     paddingHorizontal: 16,
-    marginBottom: 46,
+    marginBottom: 34,
   },
   settingsContainer: {
     marginHorizontal: 16,
@@ -1034,20 +1035,20 @@ const styles = StyleSheet.create({
     borderRadius: 17.52,
     paddingHorizontal: 22,
     paddingVertical: 23,
-    marginBottom: 44,
+    marginBottom: 33,
   },
   settingItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 76,
+    height: 60,
   },
   settingIconContainer: {
-    width: 52,
-    height: 52,
+    width: 44,
+    height: 44,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 16,
+    marginRight: 12,
   },
   settingIcon: {
     width: 24,
@@ -1084,17 +1085,17 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: '#494949',
     opacity: 0.1,
-    marginTop: 15,
-    marginBottom: 20,
+    marginTop: 6,
+    marginBottom: 6,
   },
   logoutButton: {
-    marginHorizontal: 22,
-    height: 54.3,
+    marginHorizontal: 16,
+    height: 48,
     backgroundColor: '#B95E82',
     borderRadius: 40,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 12,
   },
   logoutText: {
     fontFamily: 'Satoshi-Medium',
@@ -1104,13 +1105,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   deleteAccountButton: {
-    marginHorizontal: 22,
-    height: 54.3,
+    marginHorizontal: 16,
+    height: 48,
     backgroundColor: '#FFF5F5',
     borderRadius: 40,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: '#F2C1C1',
   },
@@ -1134,7 +1135,8 @@ const styles = StyleSheet.create({
   },
   deleteAccountTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     marginBottom: 12,
   },
@@ -1169,6 +1171,7 @@ const styles = StyleSheet.create({
   deleteAccountSecondaryButtonText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 15,
+    lineHeight: 20,
     color: '#494949',
   },
   deleteAccountPrimaryButton: {
@@ -1181,6 +1184,7 @@ const styles = StyleSheet.create({
   deleteAccountPrimaryButtonText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 15,
+    lineHeight: 20,
     color: '#FFFFFF',
   },
   deleteAccountEmailButton: {
@@ -1195,6 +1199,7 @@ const styles = StyleSheet.create({
   deleteAccountEmailButtonText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 15,
+    lineHeight: 20,
     color: '#C23B3B',
   },
   deleteAccountCancelButton: {
@@ -1206,6 +1211,7 @@ const styles = StyleSheet.create({
   deleteAccountCancelText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
+    lineHeight: 19,
     color: '#6B6B6B',
   },
 });

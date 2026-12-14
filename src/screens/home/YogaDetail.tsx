@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 35,
-    paddingBottom: 41,
+    paddingBottom: 31,
   },
   backButton: {
     width: 24,
@@ -314,8 +314,8 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     textAlign: 'center',
   },
@@ -349,20 +349,21 @@ const styles = StyleSheet.create({
   badgeText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 12,
+    lineHeight: 16,
     color: '#FFFFFF',
     marginBottom: 8,
   },
   bannerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 28,
+    fontSize: 24,
     color: '#FFFFFF',
-    lineHeight: 34,
+    lineHeight: 32,
   },
 
   /* SECTIONS */
   section: {
     paddingHorizontal: 16,
-    marginBottom: 32,
+    marginBottom: 24,
   },
 
   /* ABOUT SECTION */
@@ -378,15 +379,16 @@ const styles = StyleSheet.create({
   aboutBadge: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 12,
+    lineHeight: 16,
     color: '#B95E82',
     marginBottom: 8,
   },
   aboutTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 24,
+    fontSize: 20,
     color: '#494949',
     marginBottom: 12,
-    lineHeight: 30,
+    lineHeight: 26,
   },
   aboutDescription: {
     fontFamily: 'Satoshi-Regular',
@@ -405,6 +407,7 @@ const styles = StyleSheet.create({
   signupButtonText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
+    lineHeight: 19,
     color: '#FFFFFF',
   },
 
@@ -439,10 +442,10 @@ const styles = StyleSheet.create({
   },
   powerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 22,
+    fontSize: 18,
     color: '#FFFFFF',
     marginBottom: 12,
-    lineHeight: 28,
+    lineHeight: 24,
   },
   powerDescription: {
     fontFamily: 'Satoshi-Regular',
@@ -461,21 +464,22 @@ const styles = StyleSheet.create({
   bookButtonText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
   },
 
   /* FEATURES SECTION */
   featuresSection: {
     paddingHorizontal: 16,
-    marginBottom: 32,
+    marginBottom: 24,
   },
   featuresTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
     color: '#494949',
     textAlign: 'center',
     marginBottom: 20,
-    lineHeight: 26,
+    lineHeight: 24,
   },
 
   mainFeatureContainer: {
@@ -499,7 +503,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     alignItems: 'center',
-    paddingVertical: 44,
+    paddingVertical: 33,
     backgroundColor: 'rgba(0,0,0,0.3)',
   },
   percentageBox: {
@@ -511,7 +515,8 @@ const styles = StyleSheet.create({
   },
   percentageText: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#FFFFFF',
   },
   statsLabel: {
@@ -536,6 +541,7 @@ const styles = StyleSheet.create({
   featureBadge: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 11,
+    lineHeight: 15,
     color: '#ffffff',
     backgroundColor: '#000000',
     paddingHorizontal: 8,
@@ -547,10 +553,10 @@ const styles = StyleSheet.create({
   },
   featureTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 18,
+    fontSize: 16,
     color: '#494949',
     marginBottom: 8,
-    lineHeight: 22,
+    lineHeight: 21,
   },
   featureDescription: {
     fontFamily: 'Satoshi-Regular',
@@ -573,14 +579,14 @@ const styles = StyleSheet.create({
   /* KEY FEATURES */
   keyFeaturesSection: {
     paddingHorizontal: 16,
-    marginBottom: 32,
+    marginBottom: 24,
   },
   keyFeaturesTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
     color: '#494949',
     marginBottom: 16,
-    lineHeight: 26,
+    lineHeight: 24,
   },
   featuresGrid: {
     gap: 12,
@@ -608,6 +614,7 @@ const styles = StyleSheet.create({
   featureCardTitle: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
     flex: 1,
   },
@@ -625,17 +632,17 @@ const styles = StyleSheet.create({
   /* JOURNEY SECTION */
   journeySection: {
     paddingHorizontal: 16,
-    marginBottom: 32,
+    marginBottom: 24,
   },
   journeyContent: {
     marginBottom: 16,
   },
   journeyTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 24,
+    fontSize: 20,
     color: '#494949',
     marginBottom: 12,
-    lineHeight: 30,
+    lineHeight: 26,
   },
   journeyDescription: {
     fontFamily: 'Satoshi-Regular',
@@ -654,6 +661,7 @@ const styles = StyleSheet.create({
   claimButtonText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
+    lineHeight: 19,
     color: '#FFFFFF',
   },
 

@@ -324,7 +324,8 @@ const styles = StyleSheet.create({
     paddingTop: 70,
   },
   backIcon: {
-    fontSize: 35,
+    fontSize: 28,
+    lineHeight: 37,
     color: '#3A3A3A',
   },
   appBarCenter: {
@@ -341,19 +342,21 @@ const styles = StyleSheet.create({
   },
   appBarTitle: {
     fontSize: 15,
+    lineHeight: 20,
     fontWeight: '500',
     color: '#3A3A3A',
   },
   title: {
-    fontSize: 30,
+    fontSize: 24,
+    lineHeight: 32,
     fontWeight: '700',
     color: '#494949',
-    marginBottom: 30,
+    marginBottom: 22,
   },
   otpRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 54,
+    marginBottom: 40,
   },
   otpBox: {
     width: 48,
@@ -363,19 +366,22 @@ const styles = StyleSheet.create({
     borderColor: '#D7D7D7',
     backgroundColor: 'rgba(255,255,255,0)',
     textAlign: 'center',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#333',
   },
   infoText: {
     fontSize: 16,
+    lineHeight: 21,
     color: '#000000',
     marginBottom: 15,
     fontWeight: '500',
   },
   resendText: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#6A7282',
-    marginBottom: 40,
+    marginBottom: 30,
     fontWeight: '500',
   },
   resendLink: {
@@ -393,6 +399,7 @@ const styles = StyleSheet.create({
   continueText: {
     color: '#FFF',
     fontSize: 16,
+    lineHeight: 21,
     fontWeight: '500',
   },
 });

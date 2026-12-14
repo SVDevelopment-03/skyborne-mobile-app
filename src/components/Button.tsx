@@ -49,10 +49,12 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontWeight: '600', // Semi-bold
     fontSize: 16,
+    lineHeight: 21,
   },
   ghostText: {
     color: '#B5647E',
     fontWeight: '600',
     fontSize: 16,
+    lineHeight: 21,
   },
 });

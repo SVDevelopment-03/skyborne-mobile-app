@@ -399,7 +399,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 63,
-    marginBottom: 50,
+    marginBottom: 38,
   },
   logo: {
     width: 55,
@@ -411,6 +411,7 @@ const styles = StyleSheet.create({
   appName: {
     fontFamily: FontFamilies.SatoshiMedium,
     fontSize: 15,
+    lineHeight: 20,
     color: '#494949',
   },
   content: {
@@ -419,15 +420,17 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: FontFamilies.SatoshiBold,
-    fontSize: 30,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#494949',
     marginBottom: 8,
   },
   subtitle: {
     fontFamily: FontFamilies.SatoshiRegular,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
-    marginBottom: 52,
+    marginBottom: 39,
   },
   authButtonsContainer: {
     width: '85%',
@@ -441,10 +444,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#D7D7D7',
     marginBottom: 20,
-    paddingHorizontal: 70,
+    paddingHorizontal: 52,
   },
   authButtonIcon: {
     fontSize: 16,
+    lineHeight: 21,
     marginRight: 12,
   },
   authButtonImage: {
@@ -456,6 +460,7 @@ const styles = StyleSheet.create({
   authButtonText: {
     fontFamily: FontFamilies.SatoshiMedium,
     fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
   },
   loginButton: {
@@ -471,6 +476,7 @@ const styles = StyleSheet.create({
     fontFamily: FontFamilies.SatoshiMedium,
     color: '#FFFFFF',
     fontSize: 16,
+    lineHeight: 21,
   },
   signupButton: {
     width: '85%',
@@ -485,11 +491,13 @@ const styles = StyleSheet.create({
     fontFamily: FontFamilies.SatoshiMedium,
     color: '#494949',
     fontSize: 16,
+    lineHeight: 21,
   },
   legalText: {
     position: 'absolute',
     bottom: 49,
     fontSize: 13,
+    lineHeight: 17,
     fontFamily: FontFamilies.SatoshiRegular,
     color: '#A3A4A6',
     textAlign: 'center',

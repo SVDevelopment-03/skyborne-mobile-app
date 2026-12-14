@@ -31,6 +31,7 @@ import {
   MeetingsResponse,
 } from '../../services/WeeklyScheduleService';
 import { profileService } from '../../services/profileService';
+import { pastSessionsService } from '../../services/pastSessionService';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
 import {
   fetchLoggedInUserCountryRegion,
@@ -50,6 +51,9 @@ interface WeeklyScheduleScreenProps {
 // on alternate Saturdays, so a single calendar week is often empty.
 const SCHEDULE_PAST_DAYS = 'all';
 const SCHEDULE_FUTURE_DAYS = 'all';
+// Completed also reads /meetings/past, which uses the member's region at the
+// time of each class (members whose country moved region keep their history).
+const PAST_SESSIONS_LIMIT = 500;
 
 const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_LABELS = [
@@ -107,6 +111,9 @@ const WeeklyScheduleScreen: React.FC<WeeklyScheduleScreenProps> = ({
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [weeklyMeetings, setWeeklyMeetings] = useState<Meeting[]>([]);
+  // null = /meetings/past not loaded (or failed): Completed then falls back to
+  // the ended classes from /meetings/weekly.
+  const [pastMeetings, setPastMeetings] = useState<Meeting[] | null>(null);
   const [userPlan, setUserPlan] = useState<string>('');
   const [userRegionParam, setUserRegionParam] = useState<string>('');
   const [plans, setPlans] = useState<any[]>([]);
@@ -151,11 +158,23 @@ const WeeklyScheduleScreen: React.FC<WeeklyScheduleScreenProps> = ({
 
         const regionParam = await getScheduleRegionParam();
         setUserRegionParam(regionParam || '');
-        const response: MeetingsResponse =
-          await weeklyScheduleService.getWeeklyMeetings(regionParam, {
+        const [response, pastResult] = await Promise.all([
+          weeklyScheduleService.getWeeklyMeetings(regionParam, {
             pastDays: SCHEDULE_PAST_DAYS,
             futureDays: SCHEDULE_FUTURE_DAYS,
-          });
+          }) as Promise<MeetingsResponse>,
+          pastSessionsService
+            .getPastSessions(0, PAST_SESSIONS_LIMIT)
+            .catch(err => {
+              console.warn('Past sessions unavailable, using weekly list:', err);
+              return null;
+            }),
+        ]);
+        if (pastResult?.success && Array.isArray(pastResult.meetings)) {
+          setPastMeetings(pastResult.meetings as unknown as Meeting[]);
+        } else if (mode !== 'silent') {
+          setPastMeetings(null);
+        }
 
         if (response.success) {
           setWeeklyMeetings(response.meetings || []);
@@ -292,13 +311,25 @@ const WeeklyScheduleScreen: React.FC<WeeklyScheduleScreenProps> = ({
   // Meetings in the active tab with their local date. Upcoming is soonest
   // first; Completed is most recent first.
   const tabMeetings = useMemo(() => {
-    const rows = weeklyMeetings
+    let source: Meeting[];
+    if (activeTab === 'upcoming') {
+      source = weeklyMeetings.filter(m => !!m && !isCompletedMeeting(m));
+    } else {
+      // /meetings/past lists classes from 60 min after start; add any class
+      // from the weekly list that has already ended but isn't there yet.
+      const ended = weeklyMeetings.filter(m => !!m && isCompletedMeeting(m));
+      if (pastMeetings) {
+        const seen = new Set(pastMeetings.map(m => String(m?._id)));
+        source = [
+          ...pastMeetings.filter(Boolean),
+          ...ended.filter(m => !seen.has(String(m._id))),
+        ];
+      } else {
+        source = ended;
+      }
+    }
+    const rows = source
       .filter(m => !!m && matchesSearch(m))
-      .filter(m =>
-        activeTab === 'completed'
-          ? isCompletedMeeting(m)
-          : !isCompletedMeeting(m),
-      )
       .map(m => {
         const t = getMeetingEffectiveLocalTime(m);
         const time = t ? new Date(t).getTime() : NaN;
@@ -311,6 +342,7 @@ const WeeklyScheduleScreen: React.FC<WeeklyScheduleScreenProps> = ({
     return rows;
   }, [
     weeklyMeetings,
+    pastMeetings,
     activeTab,
     isCompletedMeeting,
     matchesSearch,
@@ -715,17 +747,17 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 16,
     marginTop: 12,
-    marginBottom: 25,
+    marginBottom: 19,
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 30,
-    lineHeight: 33,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#494949',
   },
   searchContainer: {
     marginHorizontal: 16,
-    marginBottom: 31,
+    marginBottom: 16,
     height: 43,
     backgroundColor: 'rgba(173, 173, 173, 0.21)',
     borderRadius: 7,
@@ -743,7 +775,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Outfit',
     fontWeight: '400',
     fontSize: 12,
-    lineHeight: 15,
+    lineHeight: 16,
     letterSpacing: -0.1,
     color: '#959595',
     paddingTop: 13,
@@ -751,8 +783,8 @@ const styles = StyleSheet.create({
   },
   todaysPlanBanner: {
     marginHorizontal: 16,
-    marginBottom: 42,
-    height: 172,
+    marginBottom: 20,
+    height: 140,
     borderRadius: 8,
     overflow: 'hidden',
   },
@@ -776,8 +808,8 @@ const styles = StyleSheet.create({
   },
   bannerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#FFFFFF',
     marginBottom: 10,
   },
@@ -818,7 +850,7 @@ const styles = StyleSheet.create({
   tabText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 14,
-    lineHeight: 18,
+    lineHeight: 19,
     color: '#494949',
   },
   tabTextActive: {
@@ -826,14 +858,14 @@ const styles = StyleSheet.create({
   },
   calendarSection: {
     paddingHorizontal: 16,
-    marginBottom: 40,
+    marginBottom: 12,
   },
   calendarTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 22,
+    fontSize: 18,
     lineHeight: 24,
     color: '#494949',
-    marginBottom: 24,
+    marginBottom: 12,
   },
   weekContainer: {
     flexDirection: 'row',
@@ -843,7 +875,7 @@ const styles = StyleSheet.create({
   monthLabel: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 11,
-    lineHeight: 14,
+    lineHeight: 15,
     textAlign: 'center',
     color: '#959595',
     marginTop: 4,
@@ -903,7 +935,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#B95E82',
   },
   loadingContainer: {
-    paddingVertical: 40,
+    paddingVertical: 30,
     paddingHorizontal: 16,
     justifyContent: 'center',
     alignItems: 'center',
@@ -911,6 +943,7 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
@@ -926,6 +959,7 @@ const styles = StyleSheet.create({
   errorText: {
     color: '#D32F2F',
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Regular',
     marginBottom: 8,
   },
@@ -939,13 +973,14 @@ const styles = StyleSheet.create({
   retryButtonText: {
     color: '#FFFFFF',
     fontSize: 12,
+    lineHeight: 16,
     fontWeight: '600',
   },
   scheduleCard: {
     backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    paddingTop: 22,
+    paddingTop: 8,
     paddingHorizontal: 16,
     paddingBottom: 20,
   },
@@ -953,7 +988,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 39,
+    marginBottom: 16,
   },
   scheduleHeaderLeft: {
     flex: 1,
@@ -967,8 +1002,8 @@ const styles = StyleSheet.create({
   },
   scheduleDate: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#000000',
   },
   scheduleHeaderRight: {
@@ -1049,7 +1084,7 @@ const styles = StyleSheet.create({
   sessionCard: {
     borderRadius: 12,
     padding: 14,
-    marginBottom: 24,
+    marginBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -1105,10 +1140,11 @@ const styles = StyleSheet.create({
   emptyContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 40,
+    paddingVertical: 30,
   },
   emptyMessage: {
     fontSize: 16,
+    lineHeight: 21,
     color: '#999',
     fontFamily: 'Satoshi-Medium',
   },

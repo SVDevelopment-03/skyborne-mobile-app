@@ -32,6 +32,10 @@ export interface Meeting {
   duration: number;
   recordingUrl?: string;
   status: 'completed' | 'failed' | 'pending';
+  /** Set by /meetings/past: the member joined live or already replayed it. */
+  attended?: boolean;
+  /** Set by /meetings/past: a recording exists for this class. */
+  hasRecording?: boolean;
   attendance?: {
     totalDuration: number;
     status: string;
@@ -112,9 +116,12 @@ class PastSessionsService {
       if (search) params.search = search;
       const regionParam = await this.getRegionParam();
       if (regionParam) params.region = regionParam;
+      // All past classes the member could have joined (their region and plan,
+      // since they signed up), newest first. Each class carries `attended`, so
+      // missed classes are listed too and their recordings can be found.
       try {
         const response = await this.api.get<PastSessionsResponse>(
-          '/meetings/session-history',
+          '/meetings/past',
           { params },
         );
 
@@ -125,18 +132,13 @@ class PastSessionsService {
         return response.data;
       } catch (err: any) {
         const status = err?.response?.status;
-        const message = err?.response?.data?.message || err?.message || '';
-        const shouldFallback =
-          status === 404 ||
-          status === 400 ||
-          String(message).toLowerCase().includes('invalid meeting id');
-
-        if (!shouldFallback) {
+        if (status !== 404 && status !== 400) {
           throw err;
         }
 
+        // Older server: attended classes only.
         const fallbackResponse = await this.api.get<PastSessionsResponse>(
-          '/meetings/past',
+          '/meetings/session-history',
           { params },
         );
 

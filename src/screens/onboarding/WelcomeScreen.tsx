@@ -95,13 +95,13 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingTop: 40,
-    paddingBottom: 30,
+    paddingTop: 30,
+    paddingBottom: 22,
   },
   headline: {
     fontFamily: FontFamilies.SatoshiBold,
-    fontSize: 25,
-    lineHeight: 32,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#494949',
     textAlign: 'center',
     marginBottom: 13,
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     color: '#494949',
     textAlign: 'center',
     lineHeight: 22,
-    marginBottom: 40,
+    marginBottom: 30,
   },
   getStartedButton: {
     width: width * 0.85,
@@ -123,7 +123,8 @@ const styles = StyleSheet.create({
   },
   getStartedButtonText: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontFamily: FontFamilies.SatoshiMedium,
   },
 });

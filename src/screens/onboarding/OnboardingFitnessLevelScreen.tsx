@@ -111,7 +111,8 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   backIcon: {
-    fontSize: 28,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#3A3A3A',
   },
   progressTrack: {
@@ -119,7 +120,7 @@ const styles = StyleSheet.create({
     height: 6,
     backgroundColor: '#E6E6E6',
     borderRadius: 3,
-    marginHorizontal: 72,
+    marginHorizontal: 54,
   },
   progressFill: {
     width: '75%', // later step than inspiration screen
@@ -131,21 +132,22 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   title: {
-    fontSize: 30,
+    fontSize: 24,
     fontFamily: 'Satoshi-Bold',
     color: '#3D4C5E', 
     textAlign: 'center',
-    lineHeight: 26 * 1.25,
+    lineHeight: 32 * 1.25,
   },
   subtitle: {
     marginTop: 10,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Regular', 
     color: '#494949', // medium gray
     textAlign: 'center',
   },
   cardsGroup: {
-    marginTop: 42,
+    marginTop: 32,
   },
   card: {
     flexDirection: 'row',
@@ -179,12 +181,14 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Medium',
     color: '#000000', // dark gray
   },
   cardSubtitle: {
     marginTop: 5,
     fontSize: 13,
+    lineHeight: 17,
     fontFamily: 'Satoshi-Regular',
     color: '#8A95A5', // medium gray
   },

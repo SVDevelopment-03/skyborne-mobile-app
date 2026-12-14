@@ -165,7 +165,8 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
   },
   headerSpacer: {
@@ -179,6 +180,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Satoshi-Medium',
     color: '#B95E82',
     fontSize: 14,
+    lineHeight: 19,
   },
   loaderWrap: {
     flex: 1,
@@ -207,7 +209,8 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontFamily: 'Satoshi-Bold',
     color: '#3F3F3F',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     flex: 1,
     paddingRight: 12,
   },
@@ -215,17 +218,19 @@ const styles = StyleSheet.create({
     fontFamily: 'Satoshi-Regular',
     color: '#A0A0A0',
     fontSize: 13,
+    lineHeight: 17,
   },
   cardBody: {
     fontFamily: 'Satoshi-Regular',
     color: '#606060',
     fontSize: 15,
+    lineHeight: 20,
   },
   emptyWrap: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 32,
+    paddingHorizontal: 24,
   },
   emptyIconWrap: {
     width: 52,
@@ -238,7 +243,8 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
   },
   emptySubtitle: {
@@ -246,6 +252,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
+    lineHeight: 19,
     color: '#8C8C8C',
   },
 });

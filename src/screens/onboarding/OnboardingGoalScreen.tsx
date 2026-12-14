@@ -93,7 +93,8 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   backIcon: {
-    fontSize: 28,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#3A3A3A',
   },
   progressTrack: {
@@ -101,7 +102,7 @@ const styles = StyleSheet.create({
     height: 6,
     backgroundColor: '#DADADA',
     borderRadius: 30,
-    marginHorizontal: 72,
+    marginHorizontal: 54,
   },
   progressFill: {
     width: '35%', // later step than inspiration screen
@@ -115,11 +116,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontSize: 30,
+    fontSize: 24,
     fontFamily: 'Satoshi-Bold',
     color: '#494949',
-    marginBottom: 38,
-    lineHeight: 34,
+    marginBottom: 28,
+    lineHeight: 32,
     textAlign: 'center',
   },
   options: {
@@ -145,6 +146,7 @@ const styles = StyleSheet.create({
   },
   optionText: {
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     color: '#000000',
   },

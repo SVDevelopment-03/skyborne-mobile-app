@@ -287,13 +287,15 @@ const styles = StyleSheet.create({
     marginVertical: 24,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
     color: '#1F1F1F',
     marginBottom: 8,
   },
   sectionSubtitle: {
     fontSize: 13,
+    lineHeight: 17,
     color: '#6B6B6B',
     marginBottom: 16,
   },
@@ -315,22 +317,26 @@ const styles = StyleSheet.create({
   },
   productName: {
     fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
     color: '#FFF',
     marginBottom: 4,
   },
   productBillingType: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#F0F0F0',
   },
   productPrice: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     fontWeight: '700',
     color: '#FFF',
     marginBottom: 8,
   },
   productPlan: {
     fontSize: 12,
+    lineHeight: 16,
     fontWeight: '600',
     color: '#F0F0F0',
     marginBottom: 12,
@@ -348,6 +354,7 @@ const styles = StyleSheet.create({
   purchaseButtonText: {
     color: '#B95E82',
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '600',
   },
   restoreButton: {
@@ -362,6 +369,7 @@ const styles = StyleSheet.create({
   restoreButtonText: {
     color: '#B95E82',
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '600',
   },
 });

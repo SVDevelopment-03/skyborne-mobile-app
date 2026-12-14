@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     // Offsets the back-button row so the content sits at the visual centre.
-    marginTop: -40,
+    marginTop: -30,
   },
   backButton: {
     width: 40,
@@ -195,12 +195,12 @@ const styles = StyleSheet.create({
     width: 90,
     height: 90,
     alignSelf: 'center',
-    marginBottom: 30,
+    marginBottom: 22,
   },
   title: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 22,
-    lineHeight: 28,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     textAlign: 'center',
     marginBottom: 12,
@@ -211,11 +211,11 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     color: 'rgba(5, 5, 5, 0.7)',
     textAlign: 'center',
-    marginBottom: 40,
+    marginBottom: 30,
     paddingHorizontal: 10,
   },
   inputContainer: {
-    marginBottom: 30,
+    marginBottom: 22,
   },
   label: {
     fontFamily: 'Satoshi-Medium',
@@ -233,6 +233,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     fontFamily: 'Satoshi-Regular',
     fontSize: 15,
+    lineHeight: 20,
     color: '#494949',
     minHeight: 54,
   },
@@ -258,6 +259,7 @@ const styles = StyleSheet.create({
   backToLoginText: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
+    lineHeight: 19,
     color: '#767676',
     textAlign: 'center',
   },

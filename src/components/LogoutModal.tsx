@@ -85,7 +85,8 @@ const styles = StyleSheet.create({
 
   /* TITLE */
   title: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontFamily: 'Satoshi-Bold',
     textAlign: 'center',
     color: '#111',
@@ -95,6 +96,7 @@ const styles = StyleSheet.create({
   text: {
     marginTop: 8,
     fontSize: 15,
+    lineHeight: 20,
     fontFamily: 'Satoshi-Regular',
     textAlign: 'center',
     color: '#545454',
@@ -105,7 +107,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 28,
+    marginTop: 21,
   },
 
   /* CANCEL */
@@ -121,6 +123,7 @@ const styles = StyleSheet.create({
   },
   cancelText: {
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     color: '#000',
   },
@@ -137,6 +140,7 @@ const styles = StyleSheet.create({
   },
   confirmText: {
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     color: '#fff',
   },

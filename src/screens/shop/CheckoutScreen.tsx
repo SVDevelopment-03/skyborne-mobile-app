@@ -377,7 +377,7 @@ const CheckoutScreen: React.FC<Props> = ({ navigation }) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
 
   // ── Header ────────────────────────────────────────────────────────────────
   header: {
@@ -397,17 +397,17 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface, borderWidth: 1, borderColor: C.border,
     alignItems: 'center', justifyContent: 'center',
   },
-  headerTitle: { fontSize: 17, color: C.text, fontFamily: 'Satoshi-Bold', letterSpacing: -0.2 },
+  headerTitle: { fontSize: 17, lineHeight: 23, color: C.text, fontFamily: 'Satoshi-Bold', letterSpacing: -0.2 },
   secureTag: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
     paddingHorizontal: 10, paddingVertical: 5,
     borderRadius: 999, backgroundColor: '#EEF8F3',
     borderWidth: 1, borderColor: '#C8EADA',
   },
-  secureText: { color: C.success, fontSize: 11, fontFamily: 'Satoshi-Medium' },
+  secureText: { color: C.success, fontSize: 11, lineHeight: 15, fontFamily: 'Satoshi-Medium' },
 
   // ── Scroll content ────────────────────────────────────────────────────────
-  scroll: { padding: 16, gap: 12, paddingBottom: 40 },
+  scroll: { padding: 16, gap: 12, paddingBottom: 30 },
 
   // ── Sections ──────────────────────────────────────────────────────────────
   section: {
@@ -423,7 +423,7 @@ const styles = StyleSheet.create({
     width: 28, height: 28, borderRadius: 8,
     backgroundColor: C.accentLight, alignItems: 'center', justifyContent: 'center',
   },
-  sectionTitle: { color: C.text, fontSize: 15, fontFamily: 'Satoshi-Bold', letterSpacing: -0.1 },
+  sectionTitle: { color: C.text, fontSize: 15, lineHeight: 20, fontFamily: 'Satoshi-Bold', letterSpacing: -0.1 },
 
   // ── Inputs ────────────────────────────────────────────────────────────────
   row: { flexDirection: 'row', gap: 8 },
@@ -439,19 +439,19 @@ const styles = StyleSheet.create({
   orderItem: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   orderImage: { width: 52, height: 52, borderRadius: 12, backgroundColor: '#F5F1EE' },
   orderBody: { flex: 1 },
-  orderName: { color: C.text, fontSize: 13, fontFamily: 'Satoshi-Medium' },
-  orderQty: { color: C.muted, fontSize: 12, fontFamily: 'Satoshi-Regular', marginTop: 2 },
-  orderAmount: { color: C.text, fontSize: 14, fontFamily: 'Satoshi-Bold' },
+  orderName: { color: C.text, fontSize: 13, lineHeight: 17, fontFamily: 'Satoshi-Medium' },
+  orderQty: { color: C.muted, fontSize: 12, lineHeight: 16, fontFamily: 'Satoshi-Regular', marginTop: 2 },
+  orderAmount: { color: C.text, fontSize: 14, lineHeight: 19, fontFamily: 'Satoshi-Bold' },
 
   // ── Totals ────────────────────────────────────────────────────────────────
   divider: { height: 1, backgroundColor: C.border, marginVertical: 4 },
   totalsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   totalsRowFinal: { marginTop: 4 },
-  totalsLabel: { color: C.sub, fontSize: 14, fontFamily: 'Satoshi-Regular' },
-  totalsValue: { color: C.text, fontSize: 14, fontFamily: 'Satoshi-Medium' },
-  totalsFree: { color: C.success, fontSize: 14, fontFamily: 'Satoshi-Medium' },
-  totalsFinalLabel: { color: C.text, fontSize: 16, fontFamily: 'Satoshi-Bold' },
-  totalsFinalValue: { color: C.accent, fontSize: 22, fontFamily: 'Satoshi-Bold', letterSpacing: -0.4 },
+  totalsLabel: { color: C.sub, fontSize: 14, lineHeight: 19, fontFamily: 'Satoshi-Regular' },
+  totalsValue: { color: C.text, fontSize: 14, lineHeight: 19, fontFamily: 'Satoshi-Medium' },
+  totalsFree: { color: C.success, fontSize: 14, lineHeight: 19, fontFamily: 'Satoshi-Medium' },
+  totalsFinalLabel: { color: C.text, fontSize: 16, lineHeight: 21, fontFamily: 'Satoshi-Bold' },
+  totalsFinalValue: { color: C.accent, fontSize: 18, lineHeight: 24, fontFamily: 'Satoshi-Bold', letterSpacing: -0.4 },
 
   // ── Pay button ────────────────────────────────────────────────────────────
   payBtn: {
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
     shadowColor: C.accent, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 10, elevation: 5,
   },
   payBtnDisabled: { opacity: 0.7 },
-  payBtnText: { color: '#FFFFFF', fontSize: 16, fontFamily: 'Satoshi-Bold', letterSpacing: 0.1 },
+  payBtnText: { color: '#FFFFFF', fontSize: 16, lineHeight: 21, fontFamily: 'Satoshi-Bold', letterSpacing: 0.1 },
   secureNote: { textAlign: 'center', color: C.muted, fontSize: 12, fontFamily: 'Satoshi-Regular', marginTop: 8, lineHeight: 18 },
 
   // ── Empty ─────────────────────────────────────────────────────────────────
@@ -469,10 +469,10 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface, borderWidth: 1, borderColor: C.border,
     alignItems: 'center', justifyContent: 'center', marginBottom: 20,
   },
-  emptyTitle: { color: C.text, fontSize: 20, fontFamily: 'Satoshi-Bold', letterSpacing: -0.3 },
-  emptySub: { color: C.sub, fontSize: 14, fontFamily: 'Satoshi-Regular', marginTop: 6, marginBottom: 24 },
+  emptyTitle: { color: C.text, fontSize: 18, lineHeight: 24, fontFamily: 'Satoshi-Bold', letterSpacing: -0.3 },
+  emptySub: { color: C.sub, fontSize: 14, lineHeight: 19, fontFamily: 'Satoshi-Regular', marginTop: 6, marginBottom: 24 },
   accentBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 48, paddingHorizontal: 24, borderRadius: 24, backgroundColor: C.accent },
-  accentBtnText: { color: '#FFFFFF', fontSize: 15, fontFamily: 'Satoshi-Bold' },
+  accentBtnText: { color: '#FFFFFF', fontSize: 15, lineHeight: 20, fontFamily: 'Satoshi-Bold' },
 });
 
 export default CheckoutScreen;

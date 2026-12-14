@@ -614,6 +614,7 @@ const styles = StyleSheet.create({
   comingSoonText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 12,
+    lineHeight: 16,
     color: '#B95E82',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -621,23 +622,24 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 16,
     marginTop: 35,
-    marginBottom: 25,
-    paddingTop: 25,
+    marginBottom: 19,
+    paddingTop: 19,
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 30,
-    lineHeight: 33,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#494949',
   },
   noRecordsContainer: {
     paddingHorizontal: 16,
-    paddingVertical: 40,
+    paddingVertical: 30,
     justifyContent: 'center',
     alignItems: 'center',
   },
   noRecordsText: {
     fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Regular',
     color: '#959595',
     marginBottom: 16,
@@ -650,13 +652,14 @@ const styles = StyleSheet.create({
   },
   tryAgainButtonText: {
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     color: '#FFFFFF',
   },
 
   searchContainer: {
     marginHorizontal: 16,
-    marginBottom: 31,
+    marginBottom: 23,
     height: 43,
     backgroundColor: 'rgba(173, 173, 173, 0.21)',
     borderRadius: 7,
@@ -683,7 +686,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Outfit',
     fontWeight: '400',
     fontSize: 12,
-    lineHeight: 15,
+    lineHeight: 16,
     letterSpacing: -0.1,
     color: '#494949',
     paddingVertical: 0,
@@ -696,15 +699,16 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   clearButtonText: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#959595',
     fontWeight: '600',
   },
 
   quickStartBanner: {
     marginHorizontal: 16,
-    // marginBottom: 48,
-    height: 172,
+    // marginBottom: 36,
+    height: 150,
     borderRadius: 8,
     overflow: 'hidden',
   },
@@ -729,8 +733,8 @@ const styles = StyleSheet.create({
   },
   bannerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20.1125,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     width: 105,
     color: '#FFFFFF',
     marginBottom: 10,
@@ -746,19 +750,19 @@ const styles = StyleSheet.create({
 
   sectionHeader: {
     paddingHorizontal: 16,
-    marginBottom: 25,
+    marginBottom: 19,
   },
   sectionHeaderWithAction: {
     paddingHorizontal: 16,
-    marginBottom: 34,
-    marginTop: 48,
+    marginBottom: 26,
+    marginTop: 36,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
   sectionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
     lineHeight: 24,
     color: '#494949',
     paddingBottom: 2,
@@ -798,11 +802,11 @@ const styles = StyleSheet.create({
   trainingCard: {
     marginHorizontal: 16,
     marginTop: 20,
-    marginBottom: 32,
+    marginBottom: 24,
     borderRadius: 12,
     overflow: 'hidden',
     backgroundColor: '#000000',
-    height: 210,
+    height: 190,
   },
   trainingVideo: {
     width: '100%',
@@ -831,6 +835,7 @@ const styles = StyleSheet.create({
   fullscreenButtonText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 12,
+    lineHeight: 16,
     color: '#FFFFFF',
   },
 
@@ -839,11 +844,11 @@ const styles = StyleSheet.create({
   },
   categoriesContent: {
     paddingLeft: 16,
-    paddingRight: 32,
+    paddingRight: 24,
   },
   categoryCard: {
-    width: 284,
-    height: 354,
+    width: 220,
+    height: 270,
     borderRadius: 10,
     backgroundColor: '#FFFFFF',
     marginRight: 15,
@@ -868,7 +873,7 @@ const styles = StyleSheet.create({
   },
   categoryTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
     lineHeight: 24,
     color: '#FFFFFF',
     paddingBottom: 2,
@@ -881,13 +886,13 @@ const styles = StyleSheet.create({
   sessionCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 31,
+    marginBottom: 23,
   },
   sessionImageContainer: {
     width: 111,
     height: 99,
     borderRadius: 6,
-    marginRight: 25,
+    marginRight: 19,
     overflow: 'hidden',
   },
   sessionImage: {
@@ -904,8 +909,8 @@ const styles = StyleSheet.create({
   },
   sessionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     marginBottom: 6,
   },
@@ -959,11 +964,12 @@ const styles = StyleSheet.create({
   loadingContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 40,
+    paddingVertical: 30,
   },
   loadingText: {
     marginTop: 12,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
@@ -980,6 +986,7 @@ const styles = StyleSheet.create({
   errorText: {
     color: '#D32F2F',
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Regular',
   },
 });

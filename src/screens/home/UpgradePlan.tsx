@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   Image,
   SafeAreaView,
+  Platform,
   Modal,
   Linking,
   ActivityIndicator,
@@ -628,7 +629,14 @@ const UpgradePlanScreen = ({ navigation }: { navigation: any }) => {
     <GradientBackground>
       <SafeAreaView style={styles.safeArea}>
         {/* Header */}
-        <View style={styles.headerContainer}>
+        {/* React Native's SafeAreaView does nothing on Android, so push the
+            header below the status bar with the real inset. */}
+        <View
+          style={[
+            styles.headerContainer,
+            Platform.OS === 'android' ? { paddingTop: insets.top + 8 } : null,
+          ]}
+        >
           <TouchableOpacity 
             style={styles.backButton} 
             onPress={() => navigation.goBack()}
@@ -856,7 +864,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   closeIcon: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#3A3A3A',
     fontWeight: '600',
   },
@@ -867,10 +876,10 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 28,
+    fontSize: 24,
     color: '#494949',
     textAlign: 'center',
-    lineHeight: 33,
+    lineHeight: 32,
     marginBottom: 8,
   },
   subtitle: {
@@ -904,6 +913,7 @@ const styles = StyleSheet.create({
   },
   billingButtonText: {
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     fontWeight: '500',
     color: '#B95E82',
@@ -949,12 +959,14 @@ const styles = StyleSheet.create({
   },
   planName: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#000000',
     marginBottom: 4,
   },
   planSessions: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#666666',
     fontFamily: 'Satoshi-Regular',
   },
@@ -964,12 +976,14 @@ const styles = StyleSheet.create({
   },
   planPrice: {
     fontSize: 16,
+    lineHeight: 21,
     color: '#000000',
     fontFamily: 'Satoshi-Bold',
     marginBottom: 4,
   },
   savingsBadge: {
     fontSize: 11,
+    lineHeight: 15,
     color: '#27AE60',
     fontFamily: 'Satoshi-Bold',
     fontWeight: '600',
@@ -991,6 +1005,7 @@ const styles = StyleSheet.create({
   },
   badgeText: { 
     fontSize: 10, 
+    lineHeight: 13,
     fontWeight: '500',
     fontFamily: 'Satoshi-Medium',
   },
@@ -1006,6 +1021,7 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#666666',
     fontFamily: 'Satoshi-Regular',
   },
@@ -1029,7 +1045,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 24,
     paddingHorizontal: 18,
     paddingTop: 24,
-    paddingBottom: 32,
+    paddingBottom: 24,
     maxHeight: '85%',
   },
   modalHeader: {
@@ -1039,18 +1055,21 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   modalTitle: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     fontFamily: 'Satoshi-Bold',
     fontWeight: '700',
   },
   closeButton: { 
-    fontSize: 24, 
+    fontSize: 20, 
+    lineHeight: 26,
     color: '#494949', 
     fontWeight: '600',
   },
   modalBillingInfo: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#999999',
     fontFamily: 'Satoshi-Regular',
     marginBottom: 16,
@@ -1098,6 +1117,7 @@ const styles = StyleSheet.create({
   },
   goldOptionLabel: {
     fontSize: 16,
+    lineHeight: 21,
     color: '#000000',
     fontFamily: 'Satoshi-Medium',
     fontWeight: '600',
@@ -1105,6 +1125,7 @@ const styles = StyleSheet.create({
   },
   goldOptionSubtext: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#999999',
     fontFamily: 'Satoshi-Regular',
   },
@@ -1113,6 +1134,7 @@ const styles = StyleSheet.create({
   },
   modalCancel: {
     fontSize: 15,
+    lineHeight: 20,
     color: '#B95E82',
     textAlign: 'center',
     fontFamily: 'Satoshi-Medium',

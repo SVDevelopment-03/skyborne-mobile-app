@@ -20,6 +20,7 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: FontFamilies.SatoshiRegular, // Default font
     fontSize: 16,
+    lineHeight: 21,
     color: '#000', // Default text color
   },
 });

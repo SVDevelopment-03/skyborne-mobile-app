@@ -396,12 +396,14 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 16,
     fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
     fontFamily: 'Satoshi-Medium',
   },
   retryText: {
     marginTop: 12,
     fontSize: 13,
+    lineHeight: 17,
     color: '#999',
     fontFamily: 'Satoshi-Regular',
   },
@@ -418,17 +420,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#B95E82',
   },
   errorIcon: {
-    fontSize: 64,
+    fontSize: 32,
+    lineHeight: 42,
     marginBottom: 16,
   },
   errorTitle: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#D32F2F',
     marginBottom: 8,
     fontFamily: 'Satoshi-Bold',
   },
   errorMessage: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#666',
     textAlign: 'center',
     marginBottom: 24,
@@ -436,17 +441,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   failedIcon: {
-    fontSize: 64,
+    fontSize: 32,
+    lineHeight: 42,
     marginBottom: 16,
   },
   failedTitle: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#D32F2F',
     marginBottom: 8,
     fontFamily: 'Satoshi-Bold',
   },
   failedMessage: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#666',
     textAlign: 'center',
     marginBottom: 24,
@@ -454,17 +462,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   successIcon: {
-    fontSize: 64,
+    fontSize: 32,
+    lineHeight: 42,
     marginBottom: 16,
   },
   successTitle: {
-    fontSize: 28,
+    fontSize: 24,
+    lineHeight: 32,
     color: '#4CAF50',
     marginBottom: 8,
     fontFamily: 'Satoshi-Bold',
   },
   successSubtitle: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#666',
     textAlign: 'center',
     marginBottom: 24,
@@ -473,6 +484,7 @@ const styles = StyleSheet.create({
   },
   welcomeText: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#999',
     textAlign: 'center',
     marginTop: 16,
@@ -495,12 +507,14 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#999',
     fontFamily: 'Satoshi-Medium',
     flex: 0.4,
   },
   detailValue: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#333',
     fontFamily: 'Satoshi-Medium',
     flex: 0.6,
@@ -521,6 +535,7 @@ const styles = StyleSheet.create({
   secondaryButtonText: {
     color: '#B95E82',
     fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Medium',
   },
 });

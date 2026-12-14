@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 35,
-    paddingBottom: 48,
+    paddingBottom: 36,
   },
   backButton: {
     width: 24,
@@ -157,8 +157,8 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     textAlign: 'center',
   },
@@ -168,12 +168,12 @@ const styles = StyleSheet.create({
   // Section Headers
   sectionHeader: {
     paddingHorizontal: 16,
-    marginBottom: 26,
+    marginBottom: 20,
   },
   sectionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
   },
   // Contact Container
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     borderRadius: 17.52,
     paddingHorizontal: 22,
     paddingVertical: 23,
-    marginBottom: 40,
+    marginBottom: 30,
   },
   contactItem: {
     flexDirection: 'row',
@@ -227,12 +227,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#494949',
     opacity: 0.1,
     marginTop: 21,
-    marginBottom: 28,
+    marginBottom: 21,
   },
   // FAQ List
   faqList: {
     paddingHorizontal: 16,
-    marginBottom: 48,
+    marginBottom: 36,
   },
   faqCard: {
     flexDirection: 'row',
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
   faqQuestion: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 14,
-    lineHeight: 15.4,
+    lineHeight: 19,
     color: '#494949',
     marginBottom: 6,
   },
@@ -267,12 +267,12 @@ const styles = StyleSheet.create({
   },
   // Loading / Error / Empty States
   loadingContainer: {
-    paddingVertical: 40,
+    paddingVertical: 30,
     alignItems: 'center',
     justifyContent: 'center',
   },
   errorContainer: {
-    paddingVertical: 40,
+    paddingVertical: 30,
     alignItems: 'center',
     justifyContent: 'center',
     marginHorizontal: 16,
@@ -280,16 +280,18 @@ const styles = StyleSheet.create({
   errorText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 16,
+    lineHeight: 21,
     color: '#B95E82',
   },
   emptyContainer: {
-    paddingVertical: 40,
+    paddingVertical: 30,
     alignItems: 'center',
     justifyContent: 'center',
   },
   emptyText: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
   },
   bottomSpacer: {

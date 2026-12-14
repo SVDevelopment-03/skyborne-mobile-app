@@ -820,7 +820,8 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   closeIcon: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#3A3A3A',
     fontWeight: '600',
   },
@@ -830,10 +831,10 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 30,
+    fontSize: 24,
     color: '#494949',
     textAlign: 'center',
-    lineHeight: 33,
+    lineHeight: 32,
     marginBottom: 8,
   },
   subtitle: {
@@ -841,7 +842,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#666666',
     textAlign: 'center',
-    lineHeight: 16,
+    lineHeight: 19,
   },
   // ✅ BILLING TOGGLE STYLES
   billingToggleContainer: {
@@ -867,6 +868,7 @@ const styles = StyleSheet.create({
   },
   billingButtonText: {
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     fontWeight: '500',
     color: '#B95E82',
@@ -913,12 +915,14 @@ const styles = StyleSheet.create({
   },
   planName: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#000000',
     marginBottom: 4,
   },
   planDesc: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#666666',
     fontFamily: 'Satoshi-Regular',
   },
@@ -931,19 +935,22 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
   },
   planPrice: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#000000',
     fontFamily: 'Satoshi-Bold',
     fontWeight: '700',
   },
   planPeriod: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#666666',
     fontFamily: 'Satoshi-Regular',
     marginLeft: 2,
   },
   savingsBadge: {
     fontSize: 11,
+    lineHeight: 15,
     color: '#27AE60',
     fontFamily: 'Satoshi-Bold',
     fontWeight: '600',
@@ -966,6 +973,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontSize: 10,
+    lineHeight: 13,
     fontWeight: '500',
     fontFamily: 'Satoshi-Medium',
   },
@@ -995,7 +1003,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 24,
     paddingHorizontal: 18,
     paddingTop: 24,
-    paddingBottom: 32,
+    paddingBottom: 24,
     maxHeight: '85%',
   },
   modalHeader: {
@@ -1005,18 +1013,21 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   modalTitle: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     fontFamily: 'Satoshi-Bold',
     fontWeight: '700',
   },
   closeButton: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#494949',
     fontWeight: '600',
   },
   modalBillingInfo: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#999999',
     fontFamily: 'Satoshi-Regular',
     marginBottom: 16,
@@ -1064,6 +1075,7 @@ const styles = StyleSheet.create({
   },
   goldOptionLabel: {
     fontSize: 16,
+    lineHeight: 21,
     color: '#000000',
     fontFamily: 'Satoshi-Medium',
     fontWeight: '600',
@@ -1071,6 +1083,7 @@ const styles = StyleSheet.create({
   },
   goldOptionDesc: {
     fontSize: 12,
+    lineHeight: 16,
     color: '#999999',
     fontFamily: 'Satoshi-Regular',
   },
@@ -1079,6 +1092,7 @@ const styles = StyleSheet.create({
   },
   modalCancel: {
     fontSize: 15,
+    lineHeight: 20,
     color: '#B95E82',
     textAlign: 'center',
     fontFamily: 'Satoshi-Medium',

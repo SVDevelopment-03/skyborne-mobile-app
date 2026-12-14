@@ -221,7 +221,8 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   closeIcon: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#494949',
     fontWeight: '600',
   },
@@ -247,12 +248,14 @@ const styles = StyleSheet.create({
   },
   avatarText: {
     color: '#FFFFFF',
-    fontSize: 32,
+    fontSize: 28,
+    lineHeight: 37,
     fontWeight: '700',
     fontFamily: 'Satoshi-Bold',
   },
   userName: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     color: '#494949',
     fontFamily: 'Satoshi-Bold',
@@ -282,6 +285,7 @@ const styles = StyleSheet.create({
   },
   menuText: {
     fontSize: 16,
+    lineHeight: 21,
     fontWeight: '500',
     color: '#494949',
     fontFamily: 'Satoshi-Medium',
@@ -315,6 +319,7 @@ const styles = StyleSheet.create({
 
   logoutText: {
     fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Bold',
     color: '#B95E82',
   },

@@ -333,7 +333,7 @@ const MetaRow = ({
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
 
   // ── Header ────────────────────────────────────────────────────────────────
   header: {
@@ -349,9 +349,9 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface, borderWidth: 1, borderColor: C.border,
     alignItems: 'center', justifyContent: 'center',
   },
-  headerTitle: { fontSize: 17, marginTop:10, color: C.text, fontFamily: 'Satoshi-Bold', letterSpacing: -0.2 },
-  heroEyebrow: { fontSize: 11, color: C.accent, fontFamily: 'Satoshi-Medium', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 4 },
-  heroTitle: { fontSize: 28, color: C.text, fontFamily: 'Satoshi-Bold', letterSpacing: -0.5 },
+  headerTitle: { fontSize: 17, lineHeight: 23, marginTop:10, color: C.text, fontFamily: 'Satoshi-Bold', letterSpacing: -0.2 },
+  heroEyebrow: { fontSize: 11, lineHeight: 15, color: C.accent, fontFamily: 'Satoshi-Medium', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 4 },
+  heroTitle: { fontSize: 24, lineHeight: 32, color: C.text, fontFamily: 'Satoshi-Bold', letterSpacing: -0.5 },
 
   // ── Search ────────────────────────────────────────────────────────────────
   searchWrap: {
@@ -362,8 +362,8 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface,
   },
   searchWrapFocused: { borderColor: C.accent },
-  searchInput: { flex: 1, color: C.text, fontFamily: 'Satoshi-Regular', fontSize: 14, padding: 0 },
-  searchClear: { color: C.muted, fontSize: 13, paddingHorizontal: 4 },
+  searchInput: { flex: 1, color: C.text, fontFamily: 'Satoshi-Regular', fontSize: 14, lineHeight: 19, padding: 0 },
+  searchClear: { color: C.muted, fontSize: 13, lineHeight: 17, paddingHorizontal: 4 },
 
   // ── Chips ─────────────────────────────────────────────────────────────────
   chipsScroll: { flexGrow: 0, maxHeight: 52, marginBottom: 10 },
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface, borderWidth: 1.5, borderColor: C.border,
   },
   chipActive: { backgroundColor: C.accent, borderColor: C.accent },
-  chipText: { color: C.sub, fontSize: 13, fontFamily: 'Satoshi-Medium' },
+  chipText: { color: C.sub, fontSize: 13, lineHeight: 17, fontFamily: 'Satoshi-Medium' },
   chipTextActive: { color: '#FFFFFF' },
 
   // ── List ──────────────────────────────────────────────────────────────────
@@ -390,12 +390,12 @@ const styles = StyleSheet.create({
   orderIconWrap: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   orderBody: { flex: 1 },
   orderTopRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  orderId: { flex: 1, marginRight: 10, color: C.text, fontSize: 14, fontFamily: 'Satoshi-Bold', letterSpacing: -0.1 },
-  orderAmount: { color: C.accent, fontSize: 15, fontFamily: 'Satoshi-Bold', flexShrink: 0 },
-  orderDate: { color: C.muted, fontSize: 12, fontFamily: 'Satoshi-Regular', marginTop: 2 },
+  orderId: { flex: 1, marginRight: 10, color: C.text, fontSize: 14, lineHeight: 19, fontFamily: 'Satoshi-Bold', letterSpacing: -0.1 },
+  orderAmount: { color: C.accent, fontSize: 15, lineHeight: 20, fontFamily: 'Satoshi-Bold', flexShrink: 0 },
+  orderDate: { color: C.muted, fontSize: 12, lineHeight: 16, fontFamily: 'Satoshi-Regular', marginTop: 2 },
   pillRow: { flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 999, paddingVertical: 4, paddingHorizontal: 9 },
-  pillText: { fontSize: 11, fontFamily: 'Satoshi-Bold', maxWidth: 140 },
+  pillText: { fontSize: 11, lineHeight: 15, fontFamily: 'Satoshi-Bold', maxWidth: 140 },
   arrowIcon: { flexShrink: 0 },
 
   // ── Empty ─────────────────────────────────────────────────────────────────
@@ -404,8 +404,8 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface, borderWidth: 1, borderColor: C.border,
     alignItems: 'center', justifyContent: 'center', marginBottom: 16,
   },
-  emptyTitle: { color: C.text, fontSize: 18, fontFamily: 'Satoshi-Bold' },
-  emptySub: { color: C.muted, fontSize: 13, fontFamily: 'Satoshi-Regular', marginTop: 6, textAlign: 'center' },
+  emptyTitle: { color: C.text, fontSize: 16, lineHeight: 21, fontFamily: 'Satoshi-Bold' },
+  emptySub: { color: C.muted, fontSize: 13, lineHeight: 17, fontFamily: 'Satoshi-Regular', marginTop: 6, textAlign: 'center' },
 
   // ── Detail View ────────────────────────────────────────────────────────────
   detailScroll: { padding: 16, paddingBottom: 120, gap: 12 },
@@ -415,21 +415,21 @@ const styles = StyleSheet.create({
     borderRadius: 18, padding: 16, borderWidth: 1,
   },
   statusBannerText: { flex: 1 },
-  statusBannerTitle: { fontSize: 16, fontFamily: 'Satoshi-Bold', letterSpacing: -0.1 },
-  statusBannerSub: { color: C.sub, fontSize: 12, fontFamily: 'Satoshi-Regular', marginTop: 2 },
+  statusBannerTitle: { fontSize: 16, lineHeight: 21, fontFamily: 'Satoshi-Bold', letterSpacing: -0.1 },
+  statusBannerSub: { color: C.sub, fontSize: 12, lineHeight: 16, fontFamily: 'Satoshi-Regular', marginTop: 2 },
 
   detailCard: {
     backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 20, padding: 16,
     shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 6, elevation: 1,
     gap: 10,
   },
-  detailCardTitle: { color: C.text, fontSize: 15, fontFamily: 'Satoshi-Bold', letterSpacing: -0.1 },
+  detailCardTitle: { color: C.text, fontSize: 15, lineHeight: 20, fontFamily: 'Satoshi-Bold', letterSpacing: -0.1 },
   detailDivider: { height: 1, backgroundColor: C.border, marginBottom: 2 },
 
   metaRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
-  metaLabel: { color: C.sub, fontSize: 13, fontFamily: 'Satoshi-Regular' },
-  metaValue: { color: C.text, fontSize: 13, fontFamily: 'Satoshi-Medium', flex: 1, textAlign: 'right' },
-  detailTotal: { color: C.accent, fontSize: 20, fontFamily: 'Satoshi-Bold', letterSpacing: -0.3 },
+  metaLabel: { color: C.sub, fontSize: 13, lineHeight: 17, fontFamily: 'Satoshi-Regular' },
+  metaValue: { color: C.text, fontSize: 13, lineHeight: 17, fontFamily: 'Satoshi-Medium', flex: 1, textAlign: 'right' },
+  detailTotal: { color: C.accent, fontSize: 18, lineHeight: 24, fontFamily: 'Satoshi-Bold', letterSpacing: -0.3 },
 
   detailItem: {
     flexDirection: 'row', alignItems: 'center', gap: 12,
@@ -439,8 +439,8 @@ const styles = StyleSheet.create({
   detailImage: { width: 54, height: 54, borderRadius: 12, backgroundColor: '#F5F1EE' },
   detailItemBody: { flex: 1 },
   detailItemName: { color: C.text, fontSize: 13, fontFamily: 'Satoshi-Medium', lineHeight: 18 },
-  detailItemQty: { color: C.muted, fontSize: 12, fontFamily: 'Satoshi-Regular', marginTop: 3 },
-  detailItemPrice: { color: C.text, fontSize: 14, fontFamily: 'Satoshi-Bold' },
+  detailItemQty: { color: C.muted, fontSize: 12, lineHeight: 16, fontFamily: 'Satoshi-Regular', marginTop: 3 },
+  detailItemPrice: { color: C.text, fontSize: 14, lineHeight: 19, fontFamily: 'Satoshi-Bold' },
 });
 
 export default MyOrdersScreen;

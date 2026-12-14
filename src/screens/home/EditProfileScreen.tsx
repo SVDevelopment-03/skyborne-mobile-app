@@ -442,8 +442,8 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: FontFamilies.SatoshiBold,
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     textAlign: 'center',
   },
@@ -455,12 +455,12 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 24,
-    paddingBottom: 40,
+    paddingBottom: 30,
   },
   profileImageSection: {
     alignItems: 'center',
     marginTop: 20,
-    marginBottom: 40,
+    marginBottom: 30,
   },
   avatarContainer: {
     position: 'relative',
@@ -488,10 +488,12 @@ const styles = StyleSheet.create({
   },
   cameraIcon: {
     fontSize: 16,
+    lineHeight: 21,
   },
   changePhotoText: {
     fontFamily: FontFamilies.SatoshiMedium,
     fontSize: 14,
+    lineHeight: 19,
     color: '#B95E82',
   },
   formSection: {
@@ -508,11 +510,13 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
     paddingHorizontal: 14,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: FontFamilies.SatoshiMedium,
     color: '#494949',
   },
   label: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     marginBottom: 8,
     fontFamily: FontFamilies.SatoshiMedium,
@@ -533,11 +537,13 @@ const styles = StyleSheet.create({
   },
   dropdownText: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: FontFamilies.SatoshiMedium,
   },
   dropdownPlaceholder: {
     fontSize: 14,
+    lineHeight: 19,
     color: '#9CA3AF',
     fontFamily: FontFamilies.SatoshiMedium,
   },
@@ -579,18 +585,21 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 10,
     fontSize: 14,
+    lineHeight: 19,
     color: '#8A8A8A',
     fontFamily: FontFamilies.SatoshiMedium,
   },
   errorText: {
     color: '#EF4444',
     fontSize: 12,
+    lineHeight: 16,
     marginTop: 4,
     fontFamily: FontFamilies.SatoshiRegular,
   },
   helperText: {
     color: '#9CA3AF',
     fontSize: 12,
+    lineHeight: 16,
     marginTop: 6,
     fontFamily: FontFamilies.SatoshiRegular,
   },

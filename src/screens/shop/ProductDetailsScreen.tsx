@@ -831,6 +831,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
+    lineHeight: 21,
     color: C.sub,
     fontFamily: 'Satoshi-Medium',
   },
@@ -845,7 +846,8 @@ const styles = StyleSheet.create({
   headerTitle: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: C.text,
     fontFamily: 'Satoshi-Bold',
   },
@@ -874,6 +876,7 @@ const styles = StyleSheet.create({
   badgeText: {
     color: '#FFFFFF',
     fontSize: 10,
+    lineHeight: 13,
     fontFamily: 'Satoshi-Bold',
   },
   content: {
@@ -920,17 +923,20 @@ const styles = StyleSheet.create({
   categoryPillText: {
     color: C.accent,
     fontSize: 12,
+    lineHeight: 16,
     fontFamily: 'Satoshi-Medium',
   },
   name: {
     marginTop: 10,
-    fontSize: 30,
+    fontSize: 24,
+    lineHeight: 32,
     color: C.text,
     fontFamily: 'Satoshi-Bold',
   },
   price: {
     marginTop: 4,
-    fontSize: 27,
+    fontSize: 20,
+    lineHeight: 26,
     color: C.accent,
     fontFamily: 'Satoshi-Bold',
   },
@@ -974,6 +980,7 @@ const styles = StyleSheet.create({
   },
   detailsTitle: {
     fontSize: 14,
+    lineHeight: 19,
     color: C.text,
     fontFamily: 'Satoshi-Bold',
     marginBottom: 10,
@@ -990,6 +997,7 @@ const styles = StyleSheet.create({
   detailLabel: {
     flex: 1,
     fontSize: 13,
+    lineHeight: 17,
     color: C.muted,
     fontFamily: 'Satoshi-Medium',
   },
@@ -997,6 +1005,7 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'right',
     fontSize: 13,
+    lineHeight: 17,
     color: C.text,
     fontFamily: 'Satoshi-Bold',
   },
@@ -1009,6 +1018,7 @@ const styles = StyleSheet.create({
   qtyLabel: {
     color: C.text,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Bold',
   },
   qtyControls: {
@@ -1030,6 +1040,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: C.text,
     fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Bold',
   },
   tabsWrap: {
@@ -1059,6 +1070,7 @@ const styles = StyleSheet.create({
   },
   tabText: {
     fontSize: 13,
+    lineHeight: 17,
     color: C.muted,
     fontFamily: 'Satoshi-Medium',
   },
@@ -1075,6 +1087,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     color: C.text,
     fontSize: 17,
+    lineHeight: 23,
     fontFamily: 'Satoshi-Bold',
   },
   infoCard: {
@@ -1087,6 +1100,7 @@ const styles = StyleSheet.create({
   infoCardTitle: {
     color: C.text,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Bold',
     marginBottom: 8,
   },
@@ -1101,12 +1115,14 @@ const styles = StyleSheet.create({
   specLabel: {
     color: C.muted,
     fontSize: 12,
+    lineHeight: 16,
     textTransform: 'uppercase',
     fontFamily: 'Satoshi-Medium',
   },
   specValue: {
     color: C.text,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Bold',
   },
   shippingMetaRow: {
@@ -1124,6 +1140,7 @@ const styles = StyleSheet.create({
   shippingMetaLabel: {
     color: C.muted,
     fontSize: 11,
+    lineHeight: 15,
     textTransform: 'uppercase',
     fontFamily: 'Satoshi-Medium',
   },
@@ -1131,6 +1148,7 @@ const styles = StyleSheet.create({
     color: C.text,
     marginTop: 6,
     fontSize: 13,
+    lineHeight: 17,
     fontFamily: 'Satoshi-Bold',
   },
   reviewCard: {
@@ -1163,16 +1181,19 @@ const styles = StyleSheet.create({
   reviewAvatarText: {
     color: C.accent,
     fontSize: 12,
+    lineHeight: 16,
     fontFamily: 'Satoshi-Bold',
   },
   reviewName: {
     color: C.text,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Bold',
   },
   reviewDate: {
     color: '#9B9B9B',
     fontSize: 11,
+    lineHeight: 15,
     marginTop: 2,
     fontFamily: 'Satoshi-Regular',
   },
@@ -1196,7 +1217,8 @@ const styles = StyleSheet.create({
   },
   relatedTitle: {
     color: C.text,
-    fontSize: 22,
+    fontSize: 18,
+    lineHeight: 24,
     fontFamily: 'Satoshi-Bold',
     marginBottom: 12,
   },
@@ -1227,12 +1249,14 @@ const styles = StyleSheet.create({
     color: C.text,
     marginTop: 8,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Bold',
   },
   relatedPrice: {
     color: C.accent,
     marginTop: 4,
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Bold',
   },
   relatedActionBtn: {
@@ -1251,6 +1275,7 @@ const styles = StyleSheet.create({
   relatedActionText: {
     color: '#FFFFFF',
     fontSize: 12,
+    lineHeight: 16,
     fontFamily: 'Satoshi-Bold',
   },
   relatedInterestedText: {
@@ -1288,11 +1313,13 @@ const styles = StyleSheet.create({
   addBtnText: {
     color: '#FFFFFF',
     fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Bold',
   },
   interestedBtnText: {
     color: C.accent,
     fontSize: 16,
+    lineHeight: 21,
     fontFamily: 'Satoshi-Bold',
   },
   actionBtnDisabled: {

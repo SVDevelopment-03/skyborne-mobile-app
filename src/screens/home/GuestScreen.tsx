@@ -576,6 +576,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
@@ -601,18 +602,21 @@ const styles = StyleSheet.create({
   comingSoonText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 12,
+    lineHeight: 16,
     color: '#B95E82',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   clearButton: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#B95E82',
     fontWeight: '600',
     paddingLeft: 8,
   },
   searchResultsTitle: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     fontWeight: '700',
     color: '#494949',
     marginBottom: 16,
@@ -620,11 +624,12 @@ const styles = StyleSheet.create({
   loadingContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 40,
+    paddingVertical: 30,
   },
   loadingText: {
     marginTop: 12,
     fontSize: 14,
+    lineHeight: 19,
     color: '#494949',
     fontFamily: 'Satoshi-Regular',
   },
@@ -639,11 +644,13 @@ const styles = StyleSheet.create({
   errorText: {
     color: '#D32F2F',
     fontSize: 14,
+    lineHeight: 19,
     fontFamily: 'Satoshi-Medium',
     marginBottom: 8,
   },
   loginText: {
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '500',
     color: '#ffffff',
   },
@@ -657,6 +664,7 @@ const styles = StyleSheet.create({
   retryButtonText: {
     color: '#FFFFFF',
     fontSize: 12,
+    lineHeight: 16,
     fontFamily: 'Satoshi-Bold',
   },
   avatar: {
@@ -669,7 +677,8 @@ const styles = StyleSheet.create({
   },
   avatarText: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
   },
   header: {
@@ -684,6 +693,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: 'Satoshi-Medium',
     fontSize: 15,
+    lineHeight: 20,
     color: '#494949',
   },
   arrowContainer: {
@@ -699,10 +709,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 40,
+    paddingVertical: 30,
   },
   emptyMessage: {
     fontSize: 16,
+    lineHeight: 21,
     color: '#999',
     fontWeight: '500',
   },
@@ -746,13 +757,15 @@ const styles = StyleSheet.create({
   },
   greetingText: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
   },
   subGreetingText: {
     marginTop: 4,
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
+    lineHeight: 19,
     color: '#050505',
   },
   wellnessCard: {
@@ -761,7 +774,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#B95E82',
     borderRadius: 12,
     paddingLeft: 22,
-    paddingTop: 30,
+    paddingTop: 22,
     paddingRight: 12,
     marginBottom: 24,
     alignSelf: 'center',
@@ -770,7 +783,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
     color: '#FFFFFF',
-    lineHeight: 14,
+    lineHeight: 19,
     marginBottom: 10,
   },
   scoreRow: {
@@ -783,8 +796,8 @@ const styles = StyleSheet.create({
   },
   scoreText: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 26,
+    fontSize: 18,
+    lineHeight: 24,
     width: 154,
     color: '#FFFFFF',
     marginTop: 6,
@@ -796,7 +809,7 @@ const styles = StyleSheet.create({
   scoreSubText: {
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
-    lineHeight: 18,
+    lineHeight: 19,
     color: '#FFFFFF',
     width: 187,
     marginTop: 14,
@@ -813,7 +826,7 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     fontFamily: 'Satoshi-Bold',
     fontSize: 12,
-    lineHeight: 15,
+    lineHeight: 16,
     color: '#B95E82',
     textAlign: 'center',
   },
@@ -829,20 +842,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 40,
-    marginBottom: 25,
+    marginTop: 30,
+    marginBottom: 19,
   },
   sectionTitle: {
     fontFamily: 'Satoshi-Bold',
-    fontSize: 20,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#494949',
     maxWidth: 158,
   },
   viewAllText: {
     fontFamily: 'Satoshi-Medium',
     fontSize: 16,
-    lineHeight: 16,
+    lineHeight: 21,
     color: '#B95E82',
     textAlign: 'center',
   },
@@ -875,12 +888,14 @@ const styles = StyleSheet.create({
     marginBottom: 19,
   },
   sessionTitle: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     color: '#494949',
   },
   sessionSubtitle: {
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '400',
     color: '#050505',
     marginTop: 3,
@@ -898,11 +913,13 @@ const styles = StyleSheet.create({
   },
   joinButtonText: {
     fontSize: 12,
+    lineHeight: 16,
     fontWeight: '700',
     color: '#FFFFFF',
   },
   arrow: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     marginBottom: 0,
     height: 10,
     width: 20,
@@ -910,7 +927,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   upcomingSection: {
-    marginTop: 40,
+    marginTop: 30,
   },
   guestProductsSection: {
     marginTop: 16,
@@ -922,12 +939,14 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   guestProductsTitle: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     color: '#494949',
     fontFamily: 'Satoshi-Bold',
   },
   guestProductsSeeAll: {
     fontSize: 13,
+    lineHeight: 17,
     color: '#B95E82',
     fontFamily: 'Satoshi-Bold',
   },
@@ -952,12 +971,14 @@ const styles = StyleSheet.create({
   guestProductName: {
     marginTop: 8,
     fontSize: 13,
+    lineHeight: 17,
     color: '#494949',
     fontFamily: 'Satoshi-Bold',
   },
   guestProductPrice: {
     marginTop: 4,
     fontSize: 14,
+    lineHeight: 19,
     color: '#B95E82',
     fontFamily: 'Satoshi-Bold',
   },
@@ -982,6 +1003,7 @@ const styles = StyleSheet.create({
   guestAddBtnText: {
     color: '#FFFFFF',
     fontSize: 12,
+    lineHeight: 16,
     fontFamily: 'Satoshi-Bold',
   },
   guestQtyWrap: {
@@ -1007,13 +1029,14 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 14,
     fontFamily: 'Satoshi-Bold',
-    lineHeight: 16,
+    lineHeight: 19,
   },
   guestQtyValue: {
     minWidth: 26,
     textAlign: 'center',
     color: '#494949',
     fontSize: 13,
+    lineHeight: 17,
     fontFamily: 'Satoshi-Bold',
   },
   cartFab: {
@@ -1048,10 +1071,12 @@ const styles = StyleSheet.create({
   cartFabBadgeText: {
     color: '#B95E82',
     fontSize: 10,
+    lineHeight: 13,
     fontFamily: 'Satoshi-Bold',
   },
   upcomingTitle: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     color: '#494949',
     marginBottom: 16,
@@ -1090,12 +1115,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   className: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     color: '#494949',
   },
   classTime: {
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '400',
     color: '#050505',
     marginTop: 4,
@@ -1110,11 +1137,12 @@ const styles = StyleSheet.create({
     display: 'flex',
   },
   weekActivitySection: {
-    marginBottom: 28,
-    marginTop: 47,
+    marginBottom: 21,
+    marginTop: 35,
   },
   weekActivityTitle: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     color: '#494949',
     marginBottom: 16,
@@ -1131,7 +1159,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   weekLabel: {
-    fontSize: 18,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '500',
     color: '#FFFFFF',
   },
@@ -1167,11 +1196,13 @@ const styles = StyleSheet.create({
   },
   dayButtonText: {
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '500',
     color: '#707070',
   },
   dayButtonTextActive: {
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '500',
     color: '#FFFFFF',
   },
@@ -1211,8 +1242,8 @@ const styles = StyleSheet.create({
     top: 188,
     width: 235,
     fontFamily: 'Satoshi-Bold',
-    fontSize: 25,
-    lineHeight: 30,
+    fontSize: 20,
+    lineHeight: 26,
     textAlign: 'center',
     color: '#494949',
   },
@@ -1222,7 +1253,7 @@ const styles = StyleSheet.create({
     width: 146,
     fontFamily: 'Satoshi-Regular',
     fontSize: 14,
-    lineHeight: 16,
+    lineHeight: 19,
     textAlign: 'center',
     color: 'rgba(0, 0, 0, 0.7)',
   },
@@ -1254,7 +1285,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   modalCloseButtonText: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#494949',
     fontWeight: '300',
   },

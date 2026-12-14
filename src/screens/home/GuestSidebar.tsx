@@ -181,7 +181,8 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   closeIcon: {
-    fontSize: 24,
+    fontSize: 20,
+    lineHeight: 26,
     color: '#494949',
     fontWeight: '600',
   },
@@ -203,10 +204,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   avatarText: {
-    fontSize: 40,
+    fontSize: 32,
+    lineHeight: 42,
   },
   userName: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     color: '#494949',
     fontFamily: 'Satoshi-Bold',
@@ -215,6 +218,7 @@ const styles = StyleSheet.create({
   },
   guestSubtext: {
     fontSize: 13,
+    lineHeight: 17,
     fontWeight: '400',
     color: '#707070',
     fontFamily: 'Satoshi-Regular',
@@ -244,6 +248,7 @@ const styles = StyleSheet.create({
   },
   menuText: {
     fontSize: 16,
+    lineHeight: 21,
     fontWeight: '500',
     color: '#494949',
     fontFamily: 'Satoshi-Medium',
@@ -273,6 +278,7 @@ const styles = StyleSheet.create({
   },
   ctaTitle: {
     fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
     color: '#494949',
     fontFamily: 'Satoshi-Bold',
@@ -295,6 +301,7 @@ const styles = StyleSheet.create({
   },
   ctaButtonText: {
     fontSize: 14,
+    lineHeight: 19,
     fontWeight: '700',
     color: '#FFFFFF',
     fontFamily: 'Satoshi-Bold',

@@ -127,7 +127,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontSize: 20,
+    fontSize: 18,
+    lineHeight: 24,
     color: '#111111',
     fontFamily: FontFamilies.SatoshiBold,
   },
@@ -166,6 +167,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     fontSize: 13,
+    lineHeight: 17,
     color: '#6B7280',
     fontFamily: FontFamilies.SatoshiRegular,
   },
@@ -180,6 +182,7 @@ const styles = StyleSheet.create({
   actionText: {
     color: '#FFFFFF',
     fontSize: 15,
+    lineHeight: 20,
     fontFamily: FontFamilies.SatoshiMedium,
   },
 });
