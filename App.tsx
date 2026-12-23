@@ -30,6 +30,7 @@ import { RootStackParamList } from './src/navigation/AppNavigator';
 import { store, persistor, RootState } from './src/store';
 import { notificationService } from './src/services/notificationService';
 import { profileService } from './src/services/profileService';
+import { authService } from './src/services/authService';
 import { notificationSoundService } from './src/services/notificationSoundService';
 import { notificationHistoryService } from './src/services/notificationHistoryService';
 import { notificationEvents } from './src/utils/notificationEvents';
@@ -100,7 +101,7 @@ function PushNotificationsBootstrap() {
   const hasForcedLogoutRef = React.useRef(false);
   const [messagingInstance, setMessagingInstance] = React.useState<any | null>(null);
 
-  const forceLogoutForDeletedAccount = React.useCallback(async () => {
+  const forceLogout = React.useCallback(async (reason: 'deleted' | 'expired') => {
     if (hasForcedLogoutRef.current) {
       return;
     }
@@ -117,10 +118,14 @@ function PushNotificationsBootstrap() {
       });
     }
 
-    Alert.alert(
-      'Account Deleted',
-      'Your account deletion request has been approved. Your Account has been Deleted Successfully.',
-    );
+    if (reason === 'deleted') {
+      Alert.alert(
+        'Account Deleted',
+        'Your account deletion request has been approved. Your Account has been Deleted Successfully.',
+      );
+    } else {
+      Alert.alert('Session Expired', 'Please log in again to continue.');
+    }
   }, []);
 
   const validateCurrentSession = React.useCallback(async () => {
@@ -128,31 +133,55 @@ function PushNotificationsBootstrap() {
       return;
     }
 
+    const getErrorInfo = (error: any) => ({
+      status: error?.response?.status,
+      message: String(error?.response?.data?.message || '').toLowerCase(),
+    });
+    // The backend answers "Account is no longer active" only for deleted/deactivated users.
+    const isDeletedAccountError = (error: any) => {
+      const { status, message } = getErrorInfo(error);
+      return status === 401 && (message.includes('no longer active') || message.includes('user not found'));
+    };
+
     try {
       const response = await profileService.getProfile();
       const user = response?.data?.user;
 
       if (user && user.isActive === false) {
-        await forceLogoutForDeletedAccount();
+        await forceLogout('deleted');
       }
     } catch (error: any) {
-      const status = error?.response?.status;
-      const message = String(error?.response?.data?.message || error?.message || '').toLowerCase();
+      if (isDeletedAccountError(error)) {
+        await forceLogout('deleted');
+        return;
+      }
 
-      const shouldForceLogout =
-        status === 401 ||
-        status === 403 ||
-        status === 404 ||
-        message.includes('invalid or expired token') ||
-        message.includes('user not found') ||
-        message.includes('user not authenticated') ||
-        message.includes('no token provided');
+      // Only an auth failure ends the session. A 404, 5xx or network error must not log the member out.
+      if (getErrorInfo(error).status !== 401) {
+        return;
+      }
 
-      if (shouldForceLogout) {
-        await forceLogoutForDeletedAccount();
+      // Access token expired (it lasts 7 days): renew it with the refresh token, then check again.
+      const refreshed = await authService.refreshSession();
+      if (!refreshed) {
+        await forceLogout('expired');
+        return;
+      }
+
+      try {
+        const retry = await profileService.getProfile();
+        if (retry?.data?.user?.isActive === false) {
+          await forceLogout('deleted');
+        }
+      } catch (retryError: any) {
+        if (isDeletedAccountError(retryError)) {
+          await forceLogout('deleted');
+        } else if (getErrorInfo(retryError).status === 401) {
+          await forceLogout('expired');
+        }
       }
     }
-  }, [forceLogoutForDeletedAccount, isLoggedIn]);
+  }, [forceLogout, isLoggedIn]);
 
   const extractNotificationType = React.useCallback(
     (remoteMessage: FirebaseMessagingTypes.RemoteMessage | null) => {

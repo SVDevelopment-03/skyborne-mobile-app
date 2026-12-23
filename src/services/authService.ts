@@ -279,6 +279,42 @@ class AuthService {
   }
 
   /**
+   * Exchange the stored refresh token for a new access token.
+   * Returns true when new tokens were stored.
+   */
+  async refreshSession(): Promise<boolean> {
+    try {
+      const refreshToken = await AsyncStorage.getItem(this.refreshTokenKey);
+      if (!refreshToken) {
+        return false;
+      }
+
+      const response = await axios.post(
+        `${String(API_BASE_URL).replace(/\/+$/, '')}/refresh-token`,
+        { refreshToken },
+        { timeout: 30000, headers: { 'Content-Type': 'application/json' } },
+      );
+
+      const body = response.data || {};
+      const accessToken = body.accessToken || body.data?.accessToken;
+      const newRefreshToken = body.refreshToken || body.data?.refreshToken;
+
+      if (!accessToken) {
+        return false;
+      }
+
+      await this.setAuthToken(accessToken);
+      if (newRefreshToken) {
+        await this.setRefreshToken(newRefreshToken);
+      }
+      return true;
+    } catch (error) {
+      this.logAxiosError('refreshSession', error);
+      return false;
+    }
+  }
+
+  /**
    * Get auth token from AsyncStorage
    */
   async getAuthToken(): Promise<string | null> {
